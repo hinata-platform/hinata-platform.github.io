@@ -116,18 +116,40 @@ Open **Reports** in the sidebar, or under **More** on a phone. With advanced tim
 ![The reports page with figures, trend and budget](/assets/img/shot-reports.png)
 *A project's figures, trend and budget.*
 
-The overview always shows **one project**. The project capsule at the top opens a search over every project your team access grants you. Next to it you pick **30 days** or **90 days**.
+The overview always shows **one project**. The project capsule at the top opens a search over every project your team access grants you.
 
 ![The project search on the reports page](/assets/img/shot-reports-project-picker.png)
 *The project search.*
 
+### Period
+
+The calendar capsule next to the project sets the period. The quick choices are **Last 7 days**, **Last 30 days**, **Last 90 days**, **This month** and **This year**.
+
+![The period menu with its quick choices](/assets/img/shot-reports-period.png)
+*Quick choices for the period.*
+
+**Choose a period…** opens a picker for any other period:
+
+- At the top you choose whether you pick **Days**, **Months** or **Years**.
+- Tap once for a single day, month or year. Tap a second one and the period runs from the first to the second. **Apply** takes it over.
+- If you switch between days, months and years, your selection carries over as closely as it can.
+- A period can reach back thirty years and ends today at the latest. A month or year that is still running counts up to today.
+
+![The period picker with March to June selected](/assets/img/shot-reports-period-picker.png)
+*March to June in the month view.*
+
+The trend shows one point per day for up to about three months, one per week for up to two years, and one per month beyond that.
+
+![The overview for this year](/assets/img/shot-reports-period-applied.png)
+*The overview for this year, counted week by week.*
+
 ### Figures
 
-Four tiles at the top: the issues **open** today, those **new** in the period, those **done** in the period and, with advanced time tracking, the time **recorded** in the period.
+Four tiles at the top: the issues **open** at the end of the period, those **new** in the period, those **done** in the period and, with advanced time tracking, the time **recorded** in the period.
 
 ### How do the open issues develop?
 
-- **Honey area**: open issues on each day of the period, worked backwards from today's count.
+- **Honey area**: open issues on each day, week or month of the period, worked backwards from today's count.
 - **Dashed line**: a straight path from the starting value to zero. It is only a yardstick.
 
 !!! tip "What the shape means"

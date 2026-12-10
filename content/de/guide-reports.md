@@ -119,18 +119,40 @@ Ohne **Fertig** gehen die Änderungen verloren.
 ![Die Berichteseite mit Kennzahlen, Verlauf und Budget](/assets/img/shot-reports.png)
 *Kennzahlen, Verlauf und Budget eines Projekts.*
 
-Die Übersicht zeigt immer **ein Projekt**. Die Projektkapsel oben öffnet eine Suche über alle Projekte, die du über dein Team erreichst. Daneben wählst du **30 Tage** oder **90 Tage**.
+Die Übersicht zeigt immer **ein Projekt**. Die Projektkapsel oben öffnet eine Suche über alle Projekte, die du über dein Team erreichst.
 
 ![Die Projektsuche auf der Berichteseite](/assets/img/shot-reports-project-picker.png)
 *Die Projektsuche.*
 
+### Zeitraum
+
+Die Kalenderkapsel neben dem Projekt legt den Zeitraum fest. Zur schnellen Wahl stehen **Letzte 7 Tage**, **Letzte 30 Tage**, **Letzte 90 Tage**, **Dieser Monat** und **Dieses Jahr** bereit.
+
+![Das Zeitraum-Menü mit der Schnellwahl](/assets/img/shot-reports-period.png)
+*Schnellwahl für den Zeitraum.*
+
+**Zeitraum wählen …** öffnet eine Auswahl für jeden anderen Zeitraum:
+
+- Oben legst du fest, ob du **Tage**, **Monate** oder **Jahre** wählst.
+- Ein Tippen wählt einen einzelnen Tag, Monat oder ein Jahr. Tippst du ein zweites an, reicht der Zeitraum vom ersten bis zum zweiten. **Übernehmen** setzt ihn.
+- Wechselst du zwischen Tagen, Monaten und Jahren, bleibt deine Auswahl so weit wie möglich erhalten.
+- Ein Zeitraum reicht bis zu dreißig Jahre zurück und endet spätestens heute. Ein laufender Monat oder ein laufendes Jahr zählt bis heute.
+
+![Die Zeitraum-Auswahl mit März bis Juni](/assets/img/shot-reports-period-picker.png)
+*März bis Juni in der Monatsansicht.*
+
+Der Verlauf zeigt bis etwa drei Monate einen Punkt pro Tag, bis zwei Jahre einen pro Woche und darüber einen pro Monat.
+
+![Die Übersicht für dieses Jahr](/assets/img/shot-reports-period-applied.png)
+*Die Übersicht für dieses Jahr, Woche für Woche gezählt.*
+
 ### Kennzahlen
 
-Vier Kacheln oben: die heute **offenen** Vorgänge, die im Zeitraum **neu** angelegten, die im Zeitraum **erledigten** und, mit dem erweiterten Time-Tracking, die im Zeitraum **erfasste** Zeit.
+Vier Kacheln oben: die am Ende des Zeitraums **offenen** Vorgänge, die im Zeitraum **neu** angelegten, die im Zeitraum **erledigten** und, mit dem erweiterten Time-Tracking, die im Zeitraum **erfasste** Zeit.
 
 ### Wie entwickeln sich die offenen Aufgaben?
 
-- **Honigfläche**: offene Vorgänge an jedem Tag des Zeitraums, rückwärts berechnet ab der heutigen Zahl.
+- **Honigfläche**: offene Vorgänge an jedem Tag, in jeder Woche oder jedem Monat des Zeitraums, rückwärts berechnet ab der heutigen Zahl.
 - **Gestrichelte Linie**: gerader Weg vom Startwert auf null. Sie dient nur als Maßstab.
 
 !!! tip "Was die Form bedeutet"

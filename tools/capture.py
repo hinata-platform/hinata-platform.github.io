@@ -42,6 +42,7 @@ import io
 import json
 import os
 import re
+import shutil
 import socketserver
 import subprocess
 import sys
@@ -57,9 +58,15 @@ import requests
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-APP_ROOT = "/Users/rebar/Documents/Dev/Hivora/hinata-app"
+# The workspace this repo is checked out in, beside hinata-app.
+_DOCS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+APP_ROOT = os.environ.get(
+    "APP_ROOT", os.path.join(os.path.dirname(_DOCS_ROOT), "hinata-app")
+)
 WEB_DIR = os.path.join(APP_ROOT, "build", "web")
-OUT_DIR = "/Users/rebar/Documents/Dev/Hivora/hinata-platform.github.io/assets/img"
+OUT_DIR = os.environ.get("OUT_DIR", os.path.join(_DOCS_ROOT, "assets", "img"))
+# "dark" for a dark-mode review run; the docs' own pictures are light.
+COLOR_SCHEME = os.environ.get("COLOR_SCHEME", "light")
 
 API = os.environ.get("HINATA_API", "http://localhost:8080")
 WEB_PORT = int(os.environ.get("WEB_PORT", "3000"))
@@ -2313,6 +2320,37 @@ def _reports_project_picker(page, ids):
     return lambda: dismiss(page)
 
 
+@action("shot-reports-period")
+def _reports_period(page, ids):
+    # The period capsule: the quick choices, and the way to a period of one's own.
+    tap_text(page, "Last 30 days", exact=False, after=1400)
+    return lambda: dismiss(page)
+
+
+@action("shot-reports-period-picker", "shot-mobile-reports-period-picker")
+def _reports_period_picker(page, ids):
+    # A run of months, picked in the picker's month view: the two ends filled,
+    # the months between them washed. Nothing is applied.
+    tap_text(page, "Last 30 days", exact=False, after=1400)
+    tap_text(page, "Choose a period", exact=False, after=1600)
+    tap_text(page, "Months", after=900)
+    # The cells are named in full for a screen reader, and found by that name.
+    year = date.today().year
+    tap_text(page, f"March {year}", after=500)
+    tap_text(page, f"June {year}", after=1200)
+    return lambda: dismiss(page)
+
+
+@action("shot-reports-period-applied")
+def _reports_period_applied(page, ids):
+    # This year applied: the tiles count it, and the trend runs week by week.
+    # (The demo data starts on the day it is seeded, so a period further back
+    # would show nothing but noughts.)
+    tap_text(page, "Last 30 days", exact=False, after=1400)
+    tap_text(page, "This year", after=4000)
+    return None
+
+
 @action("shot-reports-breakdowns")
 def _reports_breakdowns(page, ids):
     # Priority, assignee and time-per-activity — the three cards the existing
@@ -2500,6 +2538,9 @@ def shots(ids):
         ("shot-reports", DESKTOP, "/reports"),
         ("shot-reports-breakdowns", DESKTOP, "/reports"),
         ("shot-reports-project-picker", DESKTOP, "/reports"),
+        ("shot-reports-period", DESKTOP, "/reports"),
+        ("shot-reports-period-picker", DESKTOP, "/reports"),
+        ("shot-reports-period-applied", DESKTOP, "/reports"),
         ("shot-reports-export-menu", DESKTOP, "/reports"),
         ("shot-knowledge", DESKTOP, "/knowledge"),
         ("shot-kb-new-space", DESKTOP, "/knowledge"),
@@ -2525,6 +2566,7 @@ def shots(ids):
         ("shot-mobile-dashboard", MOBILE, "/dashboard"),
         ("shot-mobile-more-sheet", MOBILE, "/dashboard"),
         ("shot-mobile-issues", MOBILE, "/issues"),
+        ("shot-mobile-reports-period-picker", MOBILE, "/reports"),
         ("shot-mobile-issue", MOBILE, issue),
         ("shot-mobile-composer-attach", MOBILE, issue),
         ("shot-mobile-time-log", MOBILE, issue),
@@ -2624,7 +2666,7 @@ def capture_gate_shots(browser, staging, record):
         ctx = browser.new_context(
             viewport={"width": w, "height": h},
             device_scale_factor=dpr,
-            color_scheme="light",
+            color_scheme=COLOR_SCHEME,
             locale="en-GB",
             base_url=WEB_ORIGIN,
         )
@@ -2702,7 +2744,9 @@ def keep(tmp, name, expect, record):
         # Before verification would pass it on, and before it can be moved
         # anywhere a commit could pick it up.
         redact(tmp, name)
-        os.replace(tmp, os.path.join(OUT_DIR, f"{name}.png"))
+        # A move, not a rename: the staging folder and the workspace may sit
+        # on different volumes.
+        shutil.move(tmp, os.path.join(OUT_DIR, f"{name}.png"))
     record(name, ok, note)
     return ok
 
@@ -2943,7 +2987,7 @@ def main(frames_only=False, only=None):
         ctx = browser.new_context(
             viewport={"width": w, "height": h},
             device_scale_factor=dpr,
-            color_scheme="light",
+            color_scheme=COLOR_SCHEME,
             locale="en-GB",
             base_url=WEB_ORIGIN,
         )
