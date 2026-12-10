@@ -11,10 +11,13 @@ du vor dem Go-live einstellst. Jeder Punkt verweist auf eine Seite mit den
 konkreten Schritten.
 
 Nur schnell eine Instanz starten? Dann nimm den [Schnellstart](/de/quick-start.html).
+Du nutzt Kubernetes? Das [Helm-Chart](/de/kubernetes.html) richtet den ganzen Stack
+mit einem Befehl ein.
 
 ## Was du betreibst
 
-Hinata läuft als kleiner Satz Container mit Docker Compose. Zwei Images liegen in
+Hinata läuft als kleiner Satz Container, mit Docker Compose oder auf Kubernetes
+mit dem [Helm-Chart](/de/kubernetes.html). Zwei Images liegen in
 der GitHub Container Registry unter `ghcr.io/hinata-platform`. Der Rest sind
 gängige Upstream-Images.
 

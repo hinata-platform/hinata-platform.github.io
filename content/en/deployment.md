@@ -12,6 +12,9 @@ and X.509 client authentication.
 Read the [self-hosting overview](/en/self-hosting.html) first. What each setting
 means is in the [Configuration reference](/en/configuration.html).
 
+Running Kubernetes? Use the [Helm chart](/en/kubernetes.html) instead. It does the
+steps on this page for you.
+
 ## Prerequisites
 
 - A Linux host with **Docker Engine** and the **Docker Compose plugin**

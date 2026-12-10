@@ -266,6 +266,13 @@
      }
     ],
     [
+     "kubernetes",
+     {
+      "en": "Kubernetes and Helm",
+      "de": "Kubernetes und Helm"
+     }
+    ],
+    [
      "configuration",
      {
       "en": "Configuration reference",
