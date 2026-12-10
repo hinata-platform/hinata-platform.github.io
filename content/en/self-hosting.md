@@ -10,10 +10,13 @@ This page shows what Hinata is made of and what to configure before going live.
 Each item links to a page with the concrete steps.
 
 Just want a running instance fast? Use the [Quick start](/en/quick-start.html).
+Running Kubernetes? The [Helm chart](/en/kubernetes.html) sets up the whole stack
+with one command.
 
 ## What you run
 
-Hinata runs as a small set of containers with Docker Compose. Two images are
+Hinata runs as a small set of containers, with Docker Compose or on Kubernetes
+with the [Helm chart](/en/kubernetes.html). Two images are
 published to the GitHub Container Registry under `ghcr.io/hinata-platform`. The
 rest are stock upstream images.
 

@@ -12,6 +12,9 @@ und X.509-Client-Authentifizierung.
 Lies vorher den [Überblick zum Selbstbetrieb](/de/self-hosting.html). Was jede
 Einstellung bedeutet, steht in der [Konfigurationsreferenz](/de/configuration.html).
 
+Du betreibst Kubernetes? Dann nimm das [Helm-Chart](/de/kubernetes.html). Es erledigt
+die Schritte dieser Seite selbst.
+
 ## Voraussetzungen
 
 - Ein Linux-Host mit **Docker Engine** und dem **Docker-Compose-Plugin**
