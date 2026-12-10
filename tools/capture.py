@@ -2341,6 +2341,15 @@ def _reports_period_picker(page, ids):
     return lambda: dismiss(page)
 
 
+@action("shot-reports-period-days")
+def _reports_period_days(page, ids):
+    # The day view, opened on the last 30 days: one calendar that scrolls on
+    # through months and years, the span drawn across the month boundary.
+    tap_text(page, "Last 30 days", exact=False, after=1400)
+    tap_text(page, "Choose a period", exact=False, after=2000)
+    return lambda: dismiss(page)
+
+
 @action("shot-reports-period-applied")
 def _reports_period_applied(page, ids):
     # This year applied: the tiles count it, and the trend runs week by week.
@@ -2539,6 +2548,7 @@ def shots(ids):
         ("shot-reports-breakdowns", DESKTOP, "/reports"),
         ("shot-reports-project-picker", DESKTOP, "/reports"),
         ("shot-reports-period", DESKTOP, "/reports"),
+        ("shot-reports-period-days", DESKTOP, "/reports"),
         ("shot-reports-period-picker", DESKTOP, "/reports"),
         ("shot-reports-period-applied", DESKTOP, "/reports"),
         ("shot-reports-export-menu", DESKTOP, "/reports"),

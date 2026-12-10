@@ -138,6 +138,9 @@ Die Kalenderkapsel neben dem Projekt legt den Zeitraum fest. Zur schnellen Wahl 
 - Wechselst du zwischen Tagen, Monaten und Jahren, bleibt deine Auswahl so weit wie möglich erhalten.
 - Ein Zeitraum reicht bis zu dreißig Jahre zurück und endet spätestens heute. Ein laufender Monat oder ein laufendes Jahr zählt bis heute.
 
+![Die Tagesansicht der Zeitraum-Auswahl über eine Monatsgrenze](/assets/img/shot-reports-period-days.png)
+*Tage: ein Kalender, der durch Monate und Jahre weiterläuft, so dass ein Zeitraum beide Grenzen überschreiten kann.*
+
 ![Die Zeitraum-Auswahl mit März bis Juni](/assets/img/shot-reports-period-picker.png)
 *März bis Juni in der Monatsansicht.*
 

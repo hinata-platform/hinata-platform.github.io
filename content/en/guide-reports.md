@@ -135,6 +135,9 @@ The calendar capsule next to the project sets the period. The quick choices are 
 - If you switch between days, months and years, your selection carries over as closely as it can.
 - A period can reach back thirty years and ends today at the latest. A month or year that is still running counts up to today.
 
+![The day view of the period picker, across a month boundary](/assets/img/shot-reports-period-days.png)
+*Days: one calendar that scrolls on through months and years, so a span can cross either.*
+
 ![The period picker with March to June selected](/assets/img/shot-reports-period-picker.png)
 *March to June in the month view.*
 

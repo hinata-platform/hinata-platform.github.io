@@ -1429,6 +1429,32 @@
    480
   ]
  },
+ "shot-reports-period-days-dark.png": {
+  "alpha": false,
+  "h": 1800,
+  "lqip": "data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAAAwBgCdASowAB4APrVKn0qnJCKhsBqoAOAWiWUAxNg6VCbuIjnc/6ir/7llskJfWF74JZussN0ZA51oAP74k/XQmBm47lFmUWlmny0zAk8SWlit2q1jmCaBwVyj13o9xwYl7b+RJeIWtenfJJIAXYSb5dMFqnW8NZGmwS0gzUpkvjC6JOOEL8zeswOMwVcfl5R2yc9GHbIXpvEjSC244KiMwMhxyrlLVDBAvKY4zMpon2aBWgAiZzF9qdN99SZexj4T4AAA",
+  "sha": "d29729305c4d6da5",
+  "w": 2880,
+  "widths": [
+   1920,
+   1440,
+   960,
+   480
+  ]
+ },
+ "shot-reports-period-days.png": {
+  "alpha": false,
+  "h": 1800,
+  "lqip": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAAAwBgCdASowAB4APqlIm0mmJKKhNVv4AMAVCWUAvdAhhcJMIe4XsRu9rjiLzTKGeFLLCw2EWCkC0sAAAPffUzbcdfv3BamYXXn1zHH6BoPl2SdeDQAIummag+4Z9Z7j9xO2Kpyxfd+Ee53XaiXjelDxKH0ZcoVPIvUflaOk2pfD8lDgssaHcpcIw6RthgDzaLFqSsrOhT2TI06YbCs5NY3bwOI8xbFLH4y9epLGYbk8mJOw5lc6KLuyzSM3+17yf5v9QUtOC+c5zs5Alh/gPtWly89Vtcn86hQlfxoJYkasAAAA",
+  "sha": "eb991a5344c42f12",
+  "w": 2880,
+  "widths": [
+   1920,
+   1440,
+   960,
+   480
+  ]
+ },
  "shot-reports-period-picker-dark.png": {
   "alpha": false,
   "h": 1800,
