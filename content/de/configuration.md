@@ -42,11 +42,16 @@ steht im letzten Abschnitt.
 
 | Variable | Zweck | Standard / Beispiel | Erforderlich |
 | --- | --- | --- | --- |
-| `HINATA_JWT_SECRET` | Signaturschlüssel für HS512, **≥ 64 Zeichen**. Erzeugen: `openssl rand -base64 64 \| tr -d '\n'` | *(leer)* | **Ja (prod)** |
+| `HINATA_JWT_SECRET` | Signaturschlüssel für HS512, **mindestens 64 Bytes**. Erzeugen: `openssl rand -base64 64 \| tr -d '\n'` | *(leer)* | **Ja** |
+| `HINATA_DATA_SECRET` | Hauptschlüssel für die Geheimnisse in MongoDB: Base64 von 32 Bytes (`openssl rand -base64 32`). Mit Schlüsseldienst nicht nötig | *(leer)* | **Ja, oder `HINATA_KMS_*`** |
+| `HINATA_KMS_PROVIDER`, `HINATA_KMS_ADDRESS`, … | Schlüsseldienst (OpenBao Transit) für den Hauptschlüssel, siehe [Verschlüsselungsschlüssel](/de/encryption-keys.html) | `local` | **Ja, oder `HINATA_DATA_SECRET`** |
 
 !!! warning
-    Im `prod`-Profil startet der Server nicht ohne gültiges `HINATA_JWT_SECRET`.
-    Eine Rotation macht alle bestehenden Tokens ungültig.
+    Ohne `HINATA_JWT_SECRET` mit mindestens 64 Bytes startet der Server nicht, ebenso
+    ohne Hauptschlüssel (`HINATA_DATA_SECRET` oder ein Schlüsseldienst). Eine Rotation
+    des JWT-Secrets macht alle bestehenden Tokens ungültig. Den Hauptschlüssel kannst
+    du nicht mehr ändern, sobald Daten damit gespeichert sind; einen Schlüsseldienst
+    kannst du rotieren (siehe [Verschlüsselungsschlüssel](/de/encryption-keys.html)).
 
 ## MongoDB
 

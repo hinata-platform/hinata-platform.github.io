@@ -280,6 +280,13 @@
      }
     ],
     [
+     "encryption-keys",
+     {
+      "en": "Encryption keys",
+      "de": "Verschlüsselungsschlüssel"
+     }
+    ],
+    [
      "database",
      {
       "en": "MongoDB & X.509",
