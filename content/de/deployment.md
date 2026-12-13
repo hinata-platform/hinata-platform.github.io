@@ -68,6 +68,13 @@ getrennt vom Server auf: Jede gespeicherte Datei ist darunter verschlüsselt (si
 nicht aus. Erzeuge es mit `openssl rand -base64 32` und ändere es danach nie wieder
 (siehe [Konfiguration](/de/configuration.html)).
 
+!!! warning "Ein Hauptschlüssel ist Pflicht"
+    Der Server braucht außerdem einen Hauptschlüssel für die Geheimnisse, die er in
+    MongoDB speichert: entweder `HINATA_DATA_SECRET` (`openssl rand -base64 32`) oder
+    einen Schlüsseldienst. Wir empfehlen das mitgelieferte OpenBao: Führe einmal
+    `./deploy/openbao/setup.sh` aus, siehe
+    [Verschlüsselungsschlüssel](/de/encryption-keys.html).
+
 !!! warning "Das JWT-Secret ist in Produktion erforderlich"
     `HINATA_JWT_SECRET` muss ein zufälliger String mit **mindestens 64 Zeichen**
     sein (HS512). Im prod-Profil startet der Server ohne ihn nicht. Ohne Generator
@@ -134,6 +141,9 @@ HINATA_APP_TAG={{version}}
 
 # JWT: aus ./deploy/generate-secrets.sh
 HINATA_JWT_SECRET=Kf3mS0pQ9xR2vN7wY1bZ8cH4dJ6gL5aT0eU3iO2rW9kP1sX4nC7mB6vD8fA2hQ0
+
+# Hauptschlüssel: entweder dieser, oder die HINATA_KMS_*-Zeilen von ./deploy/openbao/setup.sh
+HINATA_DATA_SECRET=change-me-openssl-rand-base64-32
 
 # MongoDB-SCRAM-Root (nur Admin/intern, die App nutzt X.509)
 MONGO_ROOT_USERNAME=hinata

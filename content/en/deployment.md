@@ -66,6 +66,12 @@ The script does not print `HINATA_ICS_SECRET`, which calendar subscriptions and
 holiday imports need. Generate it with `openssl rand -base64 32` and never change it
 afterwards (see [Configuration](/en/configuration.html)).
 
+!!! warning "A master key is required"
+    The server also needs a master key for the secrets it stores in MongoDB: either
+    `HINATA_DATA_SECRET` (`openssl rand -base64 32`) or a key service. We recommend
+    the bundled OpenBao: run `./deploy/openbao/setup.sh` once, see
+    [Encryption keys](/en/encryption-keys.html).
+
 !!! warning "The JWT secret is required in production"
     `HINATA_JWT_SECRET` must be a random string of **at least 64 characters**
     (HS512). The server refuses to start in prod without it. Without the generator,
@@ -132,6 +138,9 @@ HINATA_APP_TAG={{version}}
 
 # JWT: from ./deploy/generate-secrets.sh
 HINATA_JWT_SECRET=Kf3mS0pQ9xR2vN7wY1bZ8cH4dJ6gL5aT0eU3iO2rW9kP1sX4nC7mB6vD8fA2hQ0
+
+# Master key: either this, or the HINATA_KMS_* lines ./deploy/openbao/setup.sh adds
+HINATA_DATA_SECRET=change-me-openssl-rand-base64-32
 
 # MongoDB SCRAM root (admin/internal only, the app uses X.509)
 MONGO_ROOT_USERNAME=hinata

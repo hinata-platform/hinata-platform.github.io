@@ -41,11 +41,16 @@ fit together.
 
 | Variable | Purpose | Default / example | Required |
 | --- | --- | --- | --- |
-| `HINATA_JWT_SECRET` | HS512 signing secret, **≥ 64 chars**. Generate: `openssl rand -base64 64 \| tr -d '\n'` | *(empty)* | **Yes (prod)** |
+| `HINATA_JWT_SECRET` | HS512 signing secret, **at least 64 bytes**. Generate: `openssl rand -base64 64 \| tr -d '\n'` | *(empty)* | **Yes** |
+| `HINATA_DATA_SECRET` | Master key for the secrets stored in MongoDB: Base64 of 32 bytes (`openssl rand -base64 32`). Not needed with a key service | *(empty)* | **Yes, or `HINATA_KMS_*`** |
+| `HINATA_KMS_PROVIDER`, `HINATA_KMS_ADDRESS`, … | Key service (OpenBao Transit) for the master key, see [Encryption keys](/en/encryption-keys.html) | `local` | **Yes, or `HINATA_DATA_SECRET`** |
 
 !!! warning
-    In the `prod` profile the server will not start without a valid
-    `HINATA_JWT_SECRET`. Rotating it invalidates all existing tokens.
+    The server does not start without a `HINATA_JWT_SECRET` of at least 64 bytes,
+    or without a master key (`HINATA_DATA_SECRET` or a key service). Rotating the JWT
+    secret invalidates all existing tokens. The master key can't be changed once data
+    is stored with it; a key service can be rotated (see
+    [Encryption keys](/en/encryption-keys.html)).
 
 ## MongoDB
 

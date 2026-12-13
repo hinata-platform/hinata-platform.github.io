@@ -199,7 +199,9 @@ Die wichtigsten Werte des Charts:
 | `server.setup.*` | Organisation und ersten Administrator beim ersten Start anlegen, ohne Assistent. |
 | `mongodb.persistence.size` | Größe des MongoDB-Volumes, Standard 20 Gi. |
 | `seaweedfs.persistence.size` | Größe des Datei-Volumes, Standard 50 Gi. |
-| `networkPolicy.enabled` | Nur der Server darf MongoDB und SeaweedFS erreichen. |
+| `kms.openbao.enabled` | Hauptschlüssel in OpenBao im Cluster halten (empfohlen), siehe [Verschlüsselungsschlüssel](/de/encryption-keys.html). |
+| `kms.external.*` | Stattdessen dein eigenes OpenBao oder Vault-kompatibles Transit nutzen. |
+| `networkPolicy.enabled` | Nur der Server darf MongoDB, SeaweedFS und OpenBao erreichen. |
 
 Alle Werte stehen in der
 [values.yaml](https://github.com/hinata-platform/helm-charts/blob/main/charts/hinata/values.yaml).

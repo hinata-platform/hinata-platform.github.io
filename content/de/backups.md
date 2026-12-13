@@ -18,6 +18,7 @@ Upgrades heben nur Image-Tags an. Die Datendienste werden dabei nicht neu erstel
     - **`HINATA_JWT_SECRET`:** Ohne es wird jedes ausgestellte Token ungültig. **Alle Benutzer werden abgemeldet** und müssen sich neu anmelden.
     - **Mongo-Keyfile und X.509-PKI** (`deploy/mongo-keyfile`, `deploy/x509/prod`): Ohne sie können sich die Mitglieder des Replica Sets nicht anmelden, und der Server kann sich nicht verbinden. **Die Authentifizierung bricht.** Passend zu bestehenden Daten lassen sie sich nicht neu erzeugen.
     - **`MONGO_ROOT_PASSWORD`:** Ohne es kannst du die wiederhergestellte Datenbank nicht verwalten.
+    - **Der Hauptschlüssel:** `HINATA_DATA_SECRET`, oder beim mitgelieferten OpenBao dessen Volume `openbao-data` zusammen mit `deploy/openbao/secrets/unseal-1.key`. Ohne ihn lassen sich die 2FA-Geheimnisse und Integrations-Passwörter in der Datenbank nicht lesen. Bewahre OpenBaos Volume und seinen Entsperrschlüssel getrennt auf. Siehe [Verschlüsselungsschlüssel](/de/encryption-keys.html).
     - **`SEAWEEDFS_SSE_KEK`:** Jedes Objekt im mitgelieferten SeaweedFS ist unter diesem Schlüssel verschlüsselt. Ohne ihn lassen sich die Dateien auf dem Datenvolume nicht lesen. Bewahre eine Kopie getrennt vom Server und von den Daten auf.
 
     Ein Datenbank-Backup ohne diese Secrets ist nur ein halbes Backup.

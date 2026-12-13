@@ -18,6 +18,7 @@ Upgrades only bump image tags. The data services are never recreated.
     - **`HINATA_JWT_SECRET`:** without it every issued token becomes invalid. **All users are logged out** and must sign in again.
     - **The Mongo keyfile and X.509 PKI** (`deploy/mongo-keyfile`, `deploy/x509/prod`): without them the replica set can't authenticate its members and the server can't connect. **Auth breaks.** You cannot regenerate them to match existing data.
     - **`MONGO_ROOT_PASSWORD`:** without it you can't administer the database you just restored.
+    - **The master key:** `HINATA_DATA_SECRET`, or with the bundled OpenBao its volume `openbao-data` together with `deploy/openbao/secrets/unseal-1.key`. Without it the 2FA secrets and integration passwords in the database can't be read. Keep the OpenBao volume and its unseal key apart. See [Encryption keys](/en/encryption-keys.html).
     - **`SEAWEEDFS_SSE_KEK`:** every object in the bundled SeaweedFS is encrypted under it. Without it the files on the data volume can't be read. Keep a copy apart from the server and from the data.
 
     A database backup without these secrets is only half a backup.
