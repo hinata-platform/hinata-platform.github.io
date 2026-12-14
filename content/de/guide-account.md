@@ -175,7 +175,7 @@ dem du angemeldet bist. Speichern musst du nichts; die Ansicht zu wählen reicht
 
 | Seite | Was gemerkt wird |
 | --- | --- |
-| Board | Gruppierung, Board oder Zeitleiste, der Scrum-Tab (für jedes Board einzeln) |
+| Board | Gruppierung, Board oder Zeitleiste, der Scrum-Tab (einmal, für alle Boards) |
 | Vorgänge | Gruppierung, Sortierung und die Spalten der Tabelle |
 | Vorgang | Die Reihenfolge der Kommentare (neueste oder älteste zuerst) |
 | Zeitleiste (Gantt) | Woche oder Monat und welche Verbindungen gezeichnet werden |

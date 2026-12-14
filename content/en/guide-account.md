@@ -170,7 +170,7 @@ the same. You do not save anything; picking the view is enough.
 
 | Page | What is remembered |
 | --- | --- |
-| Board | Group by, Board or Timeline, the Scrum tab (each board on its own) |
+| Board | Group by, Board or Timeline, the Scrum tab (once, for every board) |
 | Issues | Group by, the sort order and the columns of the table |
 | Issue | The order of the comments (newest or oldest first) |
 | Timeline (Gantt) | Week or month, and which links are drawn |
