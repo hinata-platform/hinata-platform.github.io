@@ -112,7 +112,7 @@ Die Grenzen je Adresse brauchen hinter einem Reverse Proxy `HINATA_TRUSTED_PROXI
 
 ## Verschlüsselung im Ruhezustand für Integrations-Secrets
 
-Git-Access-Tokens und andere Secrets von Integrationen werden vor dem Speichern **mit AES-GCM verschlüsselt**, mit dem Schlüssel aus **`HINATA_GIT_TOKEN_SECRET`**. In der Admin-API sind Secrets **nur schreibbar** und werden nie zurückgegeben. Ändere den Standardschlüssel in der Produktion. Beim Rotieren werden gespeicherte Tokens neu verschlüsselt.
+Git-Access-Tokens und andere Secrets von Integrationen werden vor dem Speichern **mit AES-GCM verschlüsselt**, mit denselben Datenschlüsseln wie jedes andere gespeicherte Geheimnis ([Verschlüsselungsschlüssel](/de/encryption-keys.html)). In der Admin-API sind Secrets **nur schreibbar** und werden nie zurückgegeben.
 
 ## OWASP-Top-10-Mapping
 
@@ -135,7 +135,7 @@ Git-Access-Tokens und andere Secrets von Integrationen werden vor dem Speichern 
 
     - **Ändere `HINATA_JWT_SECRET`** in ein neues Secret mit 64 Zeichen (`openssl rand -base64 64`).
     - **Ändere jedes Standardpasswort:** `MONGO_ROOT_PASSWORD`, `HINATA_S3_SECRET_KEY`, die Geheimnisse `SEAWEEDFS_*` und die Passwörter für TLS-Keystore und Truststore (`HINATA_MONGO_TLS_*_PASSWORD`, Standard `changeit`).
-    - **Ändere `HINATA_GIT_TOKEN_SECRET`**, damit Integrations-Tokens mit deinem eigenen Schlüssel verschlüsselt werden.
+    - **Setze `HINATA_DATA_SECRET`** oder einen Schlüsseldienst, damit gespeicherte Geheimnisse mit deinem eigenen Hauptschlüssel verschlüsselt werden ([Verschlüsselungsschlüssel](/de/encryption-keys.html)).
 
 !!! tip "Dann ziehe den Perimeter fester"
 

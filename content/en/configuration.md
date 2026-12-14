@@ -198,7 +198,6 @@ overrides env. See [Git integration](/en/git-integration.html).
 | `HINATA_GIT_BITBUCKET_CLIENT_ID` | Bitbucket OAuth consumer key | *(empty)* | If Bitbucket |
 | `HINATA_GIT_BITBUCKET_CLIENT_SECRET` | Bitbucket OAuth consumer secret | *(empty)* | If Bitbucket |
 | `HINATA_GIT_WEBHOOK_BASE_URL` | Public API base for the OAuth callback and webhook registration. Falls back to `HINATA_BASE_URL` + `/api/v1` | `https://api.track.example.com/api/v1` | No |
-| `HINATA_GIT_TOKEN_SECRET` | AES-GCM key that encrypts stored access tokens at rest. **Change the default in production** | *(default; change it)* | Recommended |
 
 ## Calendars, holidays and working hours
 
