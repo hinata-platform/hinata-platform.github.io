@@ -64,7 +64,8 @@ Vorgänge erscheinen als Karten statt als Tabelle.
 *Issues auf dem Handy, ein Vorgang pro Karte.*
 
 - Gruppierung, Sortierung, Filter und Zeitraum stecken oben in einer Glasleiste,
-  daneben der Export.
+  daneben der Export. **Sortieren** bietet jedes Feld an; wählst du das aktive
+  noch einmal, dreht sich die Reihenfolge um.
 - Das amberfarbene **+** erstellt einen Vorgang.
 - Lange auf eine Karte drücken startet die Auswahl. Dann bearbeitest du alle
   ausgewählten auf einmal.

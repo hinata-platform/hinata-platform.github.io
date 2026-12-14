@@ -205,7 +205,7 @@ Suche das Projekt und drücke Enter. Du landest in der Liste Issues, schon auf d
 Öffne **Issues**, dann **Filter → Zugewiesen → Nicht zugewiesen**. Nimm **Status** dazu, wenn dich nur begonnene Arbeit interessiert.
 
 **„Was habe ich letzte Woche angefasst?“**
-**Filter → Zugewiesen → du**, **Sortieren → Änderungsdatum (neu)**, **Zeitraum → Letzte 7 Tage**. Arbeitest du in mehreren Projekten, gruppiere nach Projekt.
+**Filter → Zugewiesen → du**, **Zeitraum → Letzte 7 Tage**. Die Liste zeigt ohnehin das zuletzt Geänderte zuerst. Arbeitest du in mehreren Projekten, gruppiere nach Projekt.
 
 **„Wurde das gelöscht?“**
 Archiviertes ist nicht weg. Tippe `archiviert` und dahinter den Suchbegriff, etwa `archiviert Login Bug`. Die Palette durchsucht dann archivierte Vorgänge und Projekte. `archiviert` allein zeigt die zuletzt archivierten Objekte. Das englische `archived` funktioniert genauso, egal in welcher Sprache die App läuft.
@@ -229,7 +229,7 @@ Wird ein Vorgang in ein anderes Projekt verschoben, bekommt er eine neue Nummer.
 
 Die Seite **Issues** zeigt alle Vorgänge aus allen Projekten, auf die du Zugriff hast. Zuletzt bearbeitete stehen oben, beim Scrollen wird nachgeladen. Vier Bedienelemente formen die Liste.
 
-![Die Issues-Liste mit Gruppieren nach, Sortieren, Filter und Zeitraum über der Tabelle](/assets/img/shot-issues.png)
+![Die Issues-Liste mit Gruppieren nach, Spalten, Filter und Zeitraum über der Tabelle](/assets/img/shot-issues.png)
 *Die Seite Issues mit den vier Bedienelementen über der Tabelle und rechts Exportieren.*
 
 ### Eine Zeile lesen
@@ -258,7 +258,7 @@ Lange Facetten haben ein eigenes Suchfeld. **Zurücksetzen** in der Fußzeile le
 ![Das Menü „Gruppieren nach“ über der Vorgangsliste](/assets/img/shot-issues-groupby.png)
 *Das Menü „Gruppieren nach“ mit Haken an der aktiven Gruppierung.*
 
-**Sortieren** ordnet die gesamte Ergebnismenge, nicht nur die geladenen Zeilen: neueste oder älteste zuerst oder nach Änderungsdatum. Standard ist zuletzt bearbeitet zuerst.
+**Sortieren** ordnet die gesamte Ergebnismenge, nicht nur die geladenen Zeilen, nach jedem Feld und in beide Richtungen. Auf breiten Fenstern klickst du auf einen Spaltenkopf: einmal für die eine Richtung, noch einmal für die andere, ein drittes Mal für die Standardreihenfolge, zuletzt bearbeitet zuerst. Auf dem Handy macht das Menü **Sortieren** dasselbe. Siehe [Nach einer Spalte sortieren](/de/guide-issues.html#nach-einer-spalte-sortieren).
 
 **Zeitraum** grenzt nach Datum ein:
 

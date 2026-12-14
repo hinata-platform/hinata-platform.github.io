@@ -224,6 +224,11 @@ Die Kopie gehört danach dieser Person. Für sie gelten deren Sperrdaten und Fre
 ![Die Zeitberichte](/assets/img/shot-time-reports.png)
 *Die Übersicht der Zeitberichte, nach Projekt gruppiert.*
 
+In der **Übersicht** stehen die größten Gruppen oben, Tage und Wochen der Reihe nach, Personen nach Namen. Mit einem Klick auf einen Spaltenkopf sortierst du stattdessen nach Name, Gesamtzeit, abrechenbarer Zeit oder Einträgen: einmal für die eine Richtung, noch einmal für die andere, ein drittes Mal für die Reihenfolge des Berichts. Ein Pfeil zeigt die aktive Spalte. Nach Personen gruppiert lässt sich nur der Name sortieren, damit der Bericht niemanden nach seinen Stunden einreiht.
+
+![Die Übersicht der Zeitberichte nach Gesamtzeit sortiert](/assets/img/shot-time-reports-sorted.png)
+*Die Gruppen nach __Gesamt__ sortiert, die größte zuerst.*
+
 - Ein Bericht zählt nur, was du ohnehin sehen darfst. Namen anderer erscheinen nur, wo eine Richtlinie es erlaubt. Siehe [Zeiterfassung: Datenschutz & Recht](/de/time-tracking-privacy.html).
 - **Auslastung** vergleicht Kapazität und gebuchte Zeit je Person. Es gibt sie nur, wenn deine Organisation sie eingeschaltet hat, und nur für Leitungen und Organisationsadmins.
 - **Exportieren** liefert PDF (bis 5.000 Zeilen), Excel (bis 50.000) oder CSV (bis 100.000), oder du druckst. Jeder Export steht im Audit-Protokoll.

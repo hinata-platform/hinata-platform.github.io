@@ -89,7 +89,8 @@ Die Seite **Issues** listet alle Vorgänge, die du sehen darfst. Die Zahl unter 
 *Das Abzeichen `0/1` zählt erledigte Sub-Tasks, rote Daten sind überfällig.*
 
 - **Gruppieren nach**: Keine, Status, Priorität, Zugewiesene Person, Projekt oder Typ
-- **Sortieren**: Neueste, Älteste oder nach Änderungsdatum
+- **Sortieren**: nach jedem Feld, in beide Richtungen. Auf breiten Fenstern klickst du auf einen Spaltenkopf, auf dem Handy nutzt du das Menü **Sortieren**
+- **Spalten**: auf breiten Fenstern, welche Felder die Tabelle zeigt
 - **Filter**: fünf Kategorien mit Mehrfachauswahl, dazu der Schalter **Archiviert**
 - **Zeitraum**: Überfällig, Bis heute fällig, Diese Woche, Nächste 7 Tage, eigener Zeitraum und mehr
 - **Exportieren**: die ganze gefilterte Ergebnismenge als PDF, CSV oder JSON
@@ -98,6 +99,25 @@ Die Seite **Issues** listet alle Vorgänge, die du sehen darfst. Die Zahl unter 
 *Ein Reiter pro Kategorie, die Schaltfläche zählt aktive Filter.*
 
 Einen bestimmten Vorgang findest du schneller über die [Befehlspalette](/de/guide-search.html).
+
+### Nach einer Spalte sortieren
+
+Auf breiten Fenstern sortierst du die Tabelle über die Spaltenköpfe. Klickst du auf **Priorität**, läuft die Liste von Showstopper bis Trivial. Ein zweiter Klick dreht die Reihenfolge um, ein dritter stellt die Standardreihenfolge wieder her: zuletzt geändert zuerst.
+
+![Die Vorgangsliste nach Priorität sortiert, mit einem Pfeil neben dem Spaltennamen](/assets/img/shot-issues-sorted.png)
+*Der Pfeil neben __Priorität__ zeigt, wonach die Liste sortiert ist, hier vom Dringendsten abwärts.*
+
+- Ein Pfeil erscheint erst, wenn du eine Sortierung gewählt hast. Ohne Pfeil steht die Liste in ihrer Standardreihenfolge.
+- Sortiert wird die ganze Liste, nicht nur die geladenen Zeilen.
+- Vorgänge ohne Wert, etwa ohne Fälligkeit oder ohne Bearbeiter, stehen immer am Ende.
+- Namen und Titel laufen von A bis Z, egal ob groß oder klein geschrieben. Schlüssel sortieren nach der Nummer, `HIN-2` kommt also vor `HIN-10`.
+
+**Spalten** legt fest, welche Felder die Tabelle zeigt: neben den üblichen auch Typ, Melder, Projekt, Sprint, Start, Story Points, Schätzung, aufgewendete Zeit, erledigt, erstellt und geändert. Jede Spalte lässt sich sortieren. Wird das Fenster zu schmal, treten die hinteren Spalten zurück und kommen wieder, sobald Platz ist. Die Spalte, nach der sortiert ist, bleibt immer stehen.
+
+![Das Menü Spalten über der Vorgangsliste](/assets/img/shot-issues-columns.png)
+*Angehakte Spalten werden gezeigt. Schlüssel und Titel sind immer da.*
+
+Auf dem Handy und überall, wo die Liste Karten zeigt, bietet **Sortieren** jedes Feld an. Wählst du das aktive Feld noch einmal, dreht sich die Reihenfolge um.
 
 ### Mehrere Vorgänge auswählen und eine Frist setzen
 

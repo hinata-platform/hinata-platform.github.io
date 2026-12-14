@@ -176,11 +176,11 @@ dem du angemeldet bist. Speichern musst du nichts; die Ansicht zu wählen reicht
 | Seite | Was gemerkt wird |
 | --- | --- |
 | Board | Gruppierung, Board oder Zeitleiste, der Scrum-Tab (für jedes Board einzeln) |
-| Vorgänge | Gruppierung und Sortierung |
+| Vorgänge | Gruppierung, Sortierung und die Spalten der Tabelle |
 | Vorgang | Die Reihenfolge der Kommentare (neueste oder älteste zuerst) |
 | Zeitleiste (Gantt) | Woche oder Monat und welche Verbindungen gezeichnet werden |
 | Zeit | Die Seite, auf der der Eintrag **Zeit** öffnet, Woche oder Monat im Kalender, ob abonnierte Kalender gezeigt werden |
-| Zeitberichte | Der Tab (der Eintrag **Berichte** öffnet darauf), die Gruppierung, das Diagramm; der Abrechnungsbericht und seine Gruppierung; die Gruppierung des Abwesenheitsberichts |
+| Zeitberichte | Der Tab (der Eintrag **Berichte** öffnet darauf), die Gruppierung, das Diagramm, die Reihenfolge der Gruppen in der Übersicht; der Abrechnungsbericht und seine Gruppierung; die Gruppierung des Abwesenheitsberichts |
 | Team-Abwesenheiten | Monat oder Quartal und ob nur Abwesende gelistet werden |
 | Schichten | Die Seite, auf der der Eintrag **Schichten** öffnet, Woche oder Monat im Kalender |
 | Benutzerverwaltung | Die Sortierung |

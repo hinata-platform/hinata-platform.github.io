@@ -97,7 +97,8 @@ The **Issues** page lists every issue you can see. The count under the heading s
 *The `0/1` badge counts finished sub-tasks, red dates are overdue.*
 
 - **Group by**: None, Status, Priority, Assignee, Project or Type
-- **Sort**: newest, oldest or last modified
+- **Sort**: by any field, either way. On a wide window you click a column head; on a phone you use the **Sort** menu
+- **Columns**: on a wide window, which fields the table shows
 - **Filter**: five multi-select facets, plus the **Archived** switch
 - **Time range**: Overdue, Due by today, This week, Next 7 days, a custom range and more
 - **Export**: the whole filtered result set as PDF, CSV or JSON
@@ -106,6 +107,25 @@ The **Issues** page lists every issue you can see. The count under the heading s
 *One tab per facet, and the button counts active filters.*
 
 For a specific issue, the [command palette](/en/guide-search.html) is faster.
+
+### Sorting by a column
+
+On a wide window the table is sorted by its column heads. Click **Priority**, and the list runs from Showstopper to Trivial. Click it again for the other way round, and a third time to go back to the list's own order: most recently changed first.
+
+![The issue list sorted by priority, with an arrow next to the column name](/assets/img/shot-issues-sorted.png)
+*An arrow next to __Priority__ shows the list runs by it, here from the most pressing down.*
+
+- An arrow only appears once you have chosen an order. Without one, the list is in its own order.
+- Sorting covers the whole list, not just the rows that are loaded.
+- Issues without a value, such as no due date or no assignee, always come last.
+- Names and titles sort from A to Z regardless of case. Keys sort by number, so `HIN-2` comes before `HIN-10`.
+
+**Columns** chooses which fields the table shows: type, reporter, project, sprint, start, story points, estimate, time spent, resolved, created and updated, next to the usual ones. Every column can be sorted. If the window gets too narrow, the last columns step aside and come back when there is room. The column the list is sorted by always stays.
+
+![The Columns menu above the issue list](/assets/img/shot-issues-columns.png)
+*Ticked columns are shown. Key and title are always there.*
+
+On a phone, and wherever the list shows cards, **Sort** offers every field. Choose the field in force again to turn the order around.
 
 ### Selecting several issues and setting one deadline
 
