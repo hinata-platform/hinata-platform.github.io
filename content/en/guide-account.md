@@ -171,11 +171,11 @@ the same. You do not save anything; picking the view is enough.
 | Page | What is remembered |
 | --- | --- |
 | Board | Group by, Board or Timeline, the Scrum tab (each board on its own) |
-| Issues | Group by and the sort order |
+| Issues | Group by, the sort order and the columns of the table |
 | Issue | The order of the comments (newest or oldest first) |
 | Timeline (Gantt) | Week or month, and which links are drawn |
 | Time | The page the **Time** entry opens on, week or month in the calendar, whether subscribed calendars are drawn |
-| Time reports | The tab (the **Reports** entry opens on it), the grouping, the chart; the billing report and its grouping; the grouping of the absence report |
+| Time reports | The tab (the **Reports** entry opens on it), the grouping, the chart, the order of the summary's groups; the billing report and its grouping; the grouping of the absence report |
 | Team absences | Month or quarter, and whether only people who are away are listed |
 | Shifts | The page the **Shifts** entry opens on, week or month in the calendar |
 | User management | The sort order |

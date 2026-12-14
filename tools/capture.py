@@ -1798,6 +1798,41 @@ def _issues_timerange(page, ids):
     return lambda: dismiss(page)
 
 
+@action("shot-issues-sorted")
+def _issues_sorted(page, ids):
+    # HP-66: a click on a column head orders the list by it, and only then does
+    # an arrow appear. Not exact: the head's name carries how it sorts and what
+    # pressing it does. Two more clicks hand the list back its own order, which
+    # the account would otherwise keep for every later /issues shot.
+    tap(page, "Priority", exact=False, after=2800)
+    return lambda: (tap(page, "Priority", exact=False, after=2200),
+                    tap(page, "Priority", exact=False, after=2200))
+
+
+@action("shot-issues-columns")
+def _issues_columns(page, ids):
+    # Where the sort pill was on a wide window: the columns, so any field can
+    # be shown, and with it ordered by.
+    tap(page, "Columns", after=2200)
+    return lambda: dismiss(page)
+
+
+@action("shot-mobile-issues-sort")
+def _mobile_issues_sort(page, ids):
+    # A phone keeps the sort menu, now with every field.
+    tap(page, "Sort", after=2400)
+    return lambda: dismiss(page)
+
+
+@action("shot-time-reports-sorted")
+def _time_reports_sorted(page, ids):
+    # The summary's groups ordered by their total, largest first; two more
+    # clicks give the report its own order back.
+    tap(page, "Total", exact=False, after=2800)
+    return lambda: (tap(page, "Total", exact=False, after=2200),
+                    tap(page, "Total", exact=False, after=2200))
+
+
 @action("shot-issues-export", "shot-reports-export-menu")
 def _export_menu(page, ids):
     # Never select a format: the export pages the whole result set and then
@@ -2540,6 +2575,8 @@ def shots(ids):
         ("shot-issues-groupby", DESKTOP, "/issues"),
         ("shot-issues-timerange", DESKTOP, "/issues"),
         ("shot-issues-export", DESKTOP, "/issues"),
+        ("shot-issues-sorted", DESKTOP, "/issues"),
+        ("shot-issues-columns", DESKTOP, "/issues"),
         ("shot-issue", DESKTOP, issue),
         ("shot-issue-actions-menu", DESKTOP, issue),
         ("shot-issue-clone", DESKTOP, issue),
@@ -2582,6 +2619,7 @@ def shots(ids):
         ("shot-reports-period-picker", DESKTOP, "/reports"),
         ("shot-reports-period-applied", DESKTOP, "/reports"),
         ("shot-reports-export-menu", DESKTOP, "/reports"),
+        ("shot-time-reports-sorted", DESKTOP, "/time/reports?tab=summary"),
         ("shot-knowledge", DESKTOP, "/knowledge"),
         ("shot-kb-new-space", DESKTOP, "/knowledge"),
         ("shot-kb-new-article", DESKTOP, "/knowledge"),
@@ -2606,6 +2644,7 @@ def shots(ids):
         ("shot-mobile-dashboard", MOBILE, "/dashboard"),
         ("shot-mobile-more-sheet", MOBILE, "/dashboard"),
         ("shot-mobile-issues", MOBILE, "/issues"),
+        ("shot-mobile-issues-sort", MOBILE, "/issues"),
         ("shot-mobile-reports-period-picker", MOBILE, "/reports"),
         ("shot-mobile-issue", MOBILE, issue),
         ("shot-mobile-composer-attach", MOBILE, issue),

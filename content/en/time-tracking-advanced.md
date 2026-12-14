@@ -224,6 +224,11 @@ The copy then belongs to that person. Their lock dates and approvals apply to it
 ![The time reports](/assets/img/shot-time-reports.png)
 *The summary of the time reports, grouped by project.*
 
+In the **Summary** the groups come largest first, days and weeks in order, people by name. Click a column head to sort by name, total, billable time or entries instead: once for one direction, again for the other, a third time for the report's own order. An arrow shows which column is in force. Grouped by person, only the name can be sorted, so the report never ranks colleagues by their hours.
+
+![The summary of the time reports sorted by total](/assets/img/shot-time-reports-sorted.png)
+*The groups sorted by __Total__, the largest first.*
+
 - A report only counts what you may see anyway. Other people's names show only where a policy allows it. See [Time tracking: privacy & law](/en/time-tracking-privacy.html).
 - **Workload** compares capacity and booked time per person. It exists only when your organization switched it on, and only for leads and organization admins.
 - **Export** gives PDF (up to 5,000 rows), Excel (up to 50,000) or CSV (up to 100,000), or you print it. Every export goes into the audit log.

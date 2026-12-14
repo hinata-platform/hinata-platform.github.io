@@ -205,7 +205,7 @@ Search for the project and press Enter. You land on the Issues list, already fil
 Open **Issues**, then **Filter → Assignee → Unassigned**. Add **Status** if you only care about work that has started.
 
 **"What did I touch last week?"**
-**Filter → Assignee → you**, **Sort → Last modified (new)**, **Time range → Last 7 days**. If you work across several projects, group by project.
+**Filter → Assignee → you**, **Time range → Last 7 days**. The list already shows the most recently changed first. If you work across several projects, group by project.
 
 **"Was this deleted?"**
 Archived items are not gone. Type `archived` followed by your query, like `archived login bug`. The palette then searches archived issues and projects. `archived` on its own shows the most recently archived items. The German word `archiviert` works the same, whatever language your app uses.
@@ -229,7 +229,7 @@ If an issue moves to another project, it gets a new number. The old key keeps wo
 
 The **Issues** page shows every issue in every project you have access to. Recently touched issues come first, and more load as you scroll. Four controls shape the list.
 
-![The Issues list with its Group by, Sort, Filter and Time range controls above the table](/assets/img/shot-issues.png)
+![The Issues list with its Group by, Columns, Filter and Time range controls above the table](/assets/img/shot-issues.png)
 *The Issues page with its four controls above the table and Export on the right.*
 
 ### Reading a row
@@ -258,7 +258,7 @@ Long facets have their own search field. **Clear all** in the footer empties eve
 ![The Group by menu open above the issue list](/assets/img/shot-issues-groupby.png)
 *The Group by menu with a tick on the active grouping.*
 
-**Sort** orders the whole result set, not just the loaded rows: newest or oldest first, or by last modified. The default is most recently touched first.
+**Sorting** orders the whole result set, not just the loaded rows, by any field and either way. On a wide window click a column head: once for one direction, again for the other, a third time for the default, most recently touched first. On a phone the **Sort** menu does the same. See [Sorting by a column](/en/guide-issues.html#sorting-by-a-column).
 
 **Time range** narrows by date:
 

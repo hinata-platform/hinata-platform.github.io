@@ -64,7 +64,8 @@ Issues appear as cards instead of a table.
 *Issues on a phone, one card per issue.*
 
 - Grouping, sort, filter and time range sit in one glass bar at the top, with
-  the export button beside it.
+  the export button beside it. **Sort** offers every field; choosing the one in
+  force again turns the order around.
 - The amber **+** creates an issue.
 - Long-press a card to start selecting, then act on the whole selection at once.
 
