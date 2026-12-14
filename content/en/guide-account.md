@@ -162,6 +162,30 @@ The **Appearance & app** card contains:
     An administrator changes the organisation name and logo in the top-left for
     everyone. See [Admin area](/en/admin-area.html).
 
+## Pages open the way you left them
+
+When you choose how a page looks, Hinata keeps that choice on your account.
+The next time you open the page, on any device you are signed in on, it looks
+the same. You do not save anything; picking the view is enough.
+
+| Page | What is remembered |
+| --- | --- |
+| Board | Group by, Board or Timeline, the Scrum tab (each board on its own) |
+| Issues | Group by and the sort order |
+| Issue | The order of the comments (newest or oldest first) |
+| Timeline (Gantt) | Week or month, and which links are drawn |
+| Time | The page the **Time** entry opens on, week or month in the calendar, whether subscribed calendars are drawn |
+| Time reports | The tab (the **Reports** entry opens on it), the grouping, the chart; the billing report and its grouping; the grouping of the absence report |
+| Team absences | Month or quarter, and whether only people who are away are listed |
+| Shifts | The page the **Shifts** entry opens on, week or month in the calendar |
+| User management | The sort order |
+
+A link still opens what it names. A link to a day in the time calendar shows
+that day's week, even if you last looked at the month. Filters and searches are
+not remembered; they belong to the question you were asking at the time.
+
+The choices are part of your [data export](#export-a-copy-art-15).
+
 ## Teams and projects you can reach
 
 The **Access** card is read-only. Under **Teams** and **Projects** you see what

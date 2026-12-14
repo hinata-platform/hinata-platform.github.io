@@ -141,6 +141,15 @@ Die Facette Sprint hat den Eintrag **Kein Sprint**. Damit siehst du Einträge au
 
 Jede Lane lässt sich einklappen.
 
+Hinata merkt sich die Gruppierung für jedes Board. Öffnest du das Board wieder,
+heute oder nächste Woche, am Laptop oder am Handy, sind die Lanes so, wie du sie
+verlassen hast. Dasselbe gilt für **Board** oder **Zeitleiste** auf einem
+Kanban-Board und für den Tab, auf dem ein Scrum-Board stand. Siehe
+[Seiten öffnen so, wie du sie verlassen hast](/de/guide-account.html#seiten-öffnen-so-wie-du-sie-verlassen-hast).
+
+![Ein nach Epic gruppiertes Board, nach dem Neuladen wieder geöffnet](/assets/img/shot-board-grouping-remembered.png)
+*Nach Epic gruppiert, geschlossen, wieder geöffnet: weiter nach Epic gruppiert.*
+
 !!! tip "Epic-Swimlanes plus Epic-Filter"
     Gruppiere nach **Epic** und filtere auf ein Epic. Dann zeigt das ganze Board nur dieses Epic. Praktisch für ein Review, ohne ein eigenes Board anzulegen.
 
