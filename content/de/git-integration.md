@@ -72,7 +72,6 @@ Die **Datenbank überschreibt die Umgebung**. Secrets sind in der Admin-API
 | `HINATA_GIT_GITLAB_CLIENT_ID` / `HINATA_GIT_GITLAB_CLIENT_SECRET` | Zugangsdaten der GitLab-OAuth-App |
 | `HINATA_GIT_BITBUCKET_CLIENT_ID` / `HINATA_GIT_BITBUCKET_CLIENT_SECRET` | Zugangsdaten des Bitbucket-OAuth-Consumers |
 | `HINATA_GIT_WEBHOOK_BASE_URL` | Öffentliche API-Basis für OAuth-Callback **und** Webhook-Registrierung. Fallback ist `HINATA_BASE_URL` + `/api/v1` |
-| `HINATA_GIT_TOKEN_SECRET` | AES-GCM-Schlüssel, der gespeicherte Access-Tokens und Webhook-Secrets im Ruhezustand verschlüsselt. **Standardwert in Produktion ändern** |
 
 ### 2. Öffentliche API-Basis setzen
 
@@ -96,12 +95,9 @@ Trage bei jedem Anbieter diese Callback-URL in der OAuth-App ein:
 Mit der Basis von oben ist das
 `https://api.track.example.com/api/v1/git/oauth/callback`.
 
-!!! warning "Secret für die Tokenverschlüsselung ändern"
-    `HINATA_GIT_TOKEN_SECRET` ist der AES-GCM-Schlüssel für jeden gespeicherten
-    Access-Token und jedes Webhook-Secret einer Verbindung **im Ruhezustand**. Setze in
-    Produktion einen zufälligen Wert, nie den ausgelieferten Standard. Ändert er sich,
-    lassen sich alte Tokens nicht mehr entschlüsseln. Betroffene Repos musst du dann neu
-    verbinden.
+!!! note "Gespeicherte Tokens"
+    Access-Tokens und Webhook-Secrets einer Verbindung werden verschlüsselt gespeichert,
+    wie jedes andere Geheimnis des Servers. Siehe [Verschlüsselungsschlüssel](/de/encryption-keys.html).
 
 ## Der OAuth-Flow (serverseitig vermittelt)
 
@@ -252,9 +248,10 @@ PATCH  /api/v1/projects/{id}/git/branch-template → geteilte Branch-Vorlage set
 
 ## Sicherheit
 
-- **Verschlüsselung im Ruhezustand**: Access-Tokens und Webhook-Secrets werden mit
-  `HINATA_GIT_TOKEN_SECRET` per **AES-GCM** verschlüsselt und **nie von der API
-  zurückgegeben** (im Adminbereich write-only).
+- **Verschlüsselung im Ruhezustand**: Access-Tokens und Webhook-Secrets werden mit den
+  Datenschlüsseln des Servers per **AES-GCM** verschlüsselt
+  ([Verschlüsselungsschlüssel](/de/encryption-keys.html)) und **nie von der API zurückgegeben** (im
+  Adminbereich write-only).
 - **Signaturprüfung**: Ein Webhook-Ereignis wird nur gespeichert, wenn seine Signatur
   (HMAC, Token oder Query-Secret) zum projektspezifischen Secret passt. Unbekannte
   Repos werden ignoriert, falsche Signaturen abgewiesen.

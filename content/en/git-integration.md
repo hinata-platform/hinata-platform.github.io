@@ -70,7 +70,6 @@ and are never returned.
 | `HINATA_GIT_GITLAB_CLIENT_ID` / `HINATA_GIT_GITLAB_CLIENT_SECRET` | GitLab OAuth app credentials |
 | `HINATA_GIT_BITBUCKET_CLIENT_ID` / `HINATA_GIT_BITBUCKET_CLIENT_SECRET` | Bitbucket OAuth consumer credentials |
 | `HINATA_GIT_WEBHOOK_BASE_URL` | Public API base for the OAuth callback **and** webhook registration. Falls back to `HINATA_BASE_URL` + `/api/v1` |
-| `HINATA_GIT_TOKEN_SECRET` | AES-GCM key that encrypts stored access tokens and webhook secrets at rest. **Change the default in production** |
 
 ### 2. Set the public API base
 
@@ -94,11 +93,9 @@ At each provider, set this callback URL in the OAuth app:
 With the base above that is
 `https://api.track.example.com/api/v1/git/oauth/callback`.
 
-!!! warning "Change the token encryption secret"
-    `HINATA_GIT_TOKEN_SECRET` is the AES-GCM key for every stored access token and
-    per-connection webhook secret **at rest**. Use a random value in production, never
-    the shipped default. If it changes, stored tokens can no longer be decrypted and
-    affected repos must be reconnected.
+!!! note "Stored tokens"
+    Access tokens and per-connection webhook secrets are stored encrypted, like every
+    other secret the server keeps. See [Encryption keys](/en/encryption-keys.html).
 
 ## The OAuth flow (server-brokered)
 
@@ -245,8 +242,8 @@ PATCH  /api/v1/projects/{id}/git/branch-template → set the shared branch templ
 ## Security
 
 - **Encryption at rest**: access tokens and webhook secrets are **AES-GCM-encrypted**
-  with `HINATA_GIT_TOKEN_SECRET` and **never returned** by the API (write-only in the
-  admin area).
+  with the server's data keys ([Encryption keys](/en/encryption-keys.html)) and **never returned** by
+  the API (write-only in the admin area).
 - **Signature-verified ingestion**: a webhook event is only recorded if its signature
   (HMAC, token or query secret) matches the stored per-project secret. Unknown repos are
   ignored, bad signatures rejected.

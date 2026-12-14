@@ -202,7 +202,6 @@ setzen. Diese Werte überschreiben die Umgebung. Siehe
 | `HINATA_GIT_BITBUCKET_CLIENT_ID` | Consumer Key für Bitbucket OAuth | *(leer)* | Wenn Bitbucket |
 | `HINATA_GIT_BITBUCKET_CLIENT_SECRET` | Consumer Secret für Bitbucket OAuth | *(leer)* | Wenn Bitbucket |
 | `HINATA_GIT_WEBHOOK_BASE_URL` | Öffentliche Basis der API für OAuth-Callback und Webhook-Registrierung. Fällt auf `HINATA_BASE_URL` + `/api/v1` zurück | `https://api.track.example.com/api/v1` | Nein |
-| `HINATA_GIT_TOKEN_SECRET` | AES-GCM-Schlüssel, der gespeicherte Access Tokens verschlüsselt. **Im Produktivbetrieb den Standard ändern** | *(Standard; ändere es)* | Empfohlen |
 
 ## Kalender, Feiertage und Arbeitszeiten
 

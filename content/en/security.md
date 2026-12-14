@@ -112,7 +112,7 @@ Behind a reverse proxy the limits per address need `HINATA_TRUSTED_PROXIES`, see
 
 ## Encryption at rest for integration secrets
 
-Git access tokens and other integration secrets are **encrypted with AES-GCM** before they reach the database, using the key in **`HINATA_GIT_TOKEN_SECRET`**. Secrets are **write-only in the admin API** and never returned. Change the default key in production. Rotating it re-encrypts stored tokens.
+Git access tokens and other integration secrets are **encrypted with AES-GCM** before they reach the database, under the same data keys as every other stored secret ([Encryption keys](/en/encryption-keys.html)). Secrets are **write-only in the admin API** and never returned.
 
 ## OWASP Top 10 mapping
 
@@ -135,7 +135,7 @@ Git access tokens and other integration secrets are **encrypted with AES-GCM** b
 
     - **Change `HINATA_JWT_SECRET`** to a fresh 64-char secret (`openssl rand -base64 64`).
     - **Change every default password:** `MONGO_ROOT_PASSWORD`, `HINATA_S3_SECRET_KEY`, the `SEAWEEDFS_*` secrets and the TLS keystore and truststore passwords (`HINATA_MONGO_TLS_*_PASSWORD`, default `changeit`).
-    - **Change `HINATA_GIT_TOKEN_SECRET`** so integration tokens are encrypted with your own key.
+    - **Set `HINATA_DATA_SECRET`** or a key service, so stored secrets are encrypted with your own master key ([Encryption keys](/en/encryption-keys.html)).
 
 !!! tip "Then tighten the perimeter"
 
