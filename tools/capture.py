@@ -1904,6 +1904,35 @@ def _board_group_by(page, ids):
     return lambda: dismiss(page)
 
 
+def _pick_grouping(page, label):
+    """Open "Group by" and pick [label]. The trigger names the current grouping
+    once one is set, so it is found by either name."""
+    tap_re(page, r"Group by|^Epic$|^Assignee$|^Sub-task$|^None$", after=2000)
+    try:
+        tap(page, label, after=2500)
+    except Exception:
+        tap_text(page, label, after=2500)
+
+
+@action("shot-board-grouping-remembered")
+def _board_grouping_remembered(page, ids):
+    # HP-39: the account keeps the board's tab and grouping. Chosen, then the
+    # app is booted again, so the picture is what the next visit opens on.
+    tap(page, "Active sprint", after=5000)
+    _pick_grouping(page, "Epic")
+    # Longer than the app collects a burst of choices before it writes them.
+    page.wait_for_timeout(2000)
+    reload_app(page)
+
+    def restore():
+        # Back to how every other shot expects the board: no grouping, and the
+        # planning tab the bare board route opens on.
+        _pick_grouping(page, "None")
+        tap(page, "Planning", after=2500)
+
+    return restore
+
+
 @action("shot-board-estimate")
 def _board_estimate(page, ids):
     # The planning-poker grid, and which issue is being estimated — the part
@@ -2535,6 +2564,7 @@ def shots(ids):
         ("shot-board-group-by", DESKTOP, board),
         ("shot-board-estimate", DESKTOP, board),
         ("shot-board-complete-sprint", DESKTOP, board),
+        ("shot-board-grouping-remembered", DESKTOP, board),
         ("shot-board-new-dialog", DESKTOP, "/board"),
         ("shot-board-columns", DESKTOP, "/board"),
         # timeline
