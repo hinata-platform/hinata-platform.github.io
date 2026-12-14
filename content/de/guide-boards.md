@@ -141,10 +141,11 @@ Die Facette Sprint hat den Eintrag **Kein Sprint**. Damit siehst du Einträge au
 
 Jede Lane lässt sich einklappen.
 
-Hinata merkt sich die Gruppierung für jedes Board. Öffnest du das Board wieder,
-heute oder nächste Woche, am Laptop oder am Handy, sind die Lanes so, wie du sie
-verlassen hast. Dasselbe gilt für **Board** oder **Zeitleiste** auf einem
-Kanban-Board und für den Tab, auf dem ein Scrum-Board stand. Siehe
+Hinata merkt sich deine Gruppierung für alle Boards. Gruppierst du ein Board
+nach Epic, zeigt jedes Board, das du danach öffnest, in jedem Projekt, heute oder
+nächste Woche, am Laptop oder am Handy, seine Lanes nach Epic. Dasselbe gilt für
+**Board** oder **Zeitleiste** auf Kanban-Boards und für den Tab, mit dem
+Scrum-Boards öffnen. Siehe
 [Seiten öffnen so, wie du sie verlassen hast](/de/guide-account.html#seiten-öffnen-so-wie-du-sie-verlassen-hast).
 
 ![Ein nach Epic gruppiertes Board, nach dem Neuladen wieder geöffnet](/assets/img/shot-board-grouping-remembered.png)

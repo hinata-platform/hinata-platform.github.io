@@ -141,10 +141,10 @@ The Sprint facet has a **No sprint** entry. Use it to see backlog items.
 
 Each lane can be collapsed.
 
-Hinata remembers the grouping for each board. Open the board again, today or
-next week, on your laptop or your phone, and the lanes are back the way you
-left them. The same goes for **Board** or **Timeline** on a Kanban board and
-for the tab a Scrum board was on. See
+Hinata remembers your grouping for every board. Group one board by epic, and
+every board you open after that, in any project, today or next week, on your
+laptop or your phone, shows its lanes by epic. The same goes for **Board** or
+**Timeline** on Kanban boards and for the tab Scrum boards open on. See
 [Pages open the way you left them](/en/guide-account.html#pages-open-the-way-you-left-them).
 
 ![A board grouped by epic, opened again after a reload](/assets/img/shot-board-grouping-remembered.png)
