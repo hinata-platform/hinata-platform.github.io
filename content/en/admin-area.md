@@ -107,7 +107,8 @@ platform offers.
 - **Privacy policy URL**: the link the app shows. Required for App Store and
   Play releases and for GDPR. Overrides `HINATA_PRIVACY_POLICY_URL`.
 - **Sign-in**: local authentication, self-registration and admin approval.
-  While self-registration lets people in without approval, a warning under the
+  Approval covers registrations and the first sign-in through SSO. While
+  self-registration lets people in without approval, a warning under the
   switches says what that means (see **Who comes in** below).
 - **Platform behaviour**: several people on one issue, replying to an issue by
   e-mail, and **project templates** (copying a project, the template marker and
@@ -238,7 +239,9 @@ Set how people sign in:
 - per provider, **New accounts need approval**: the first sign-in waits like a
   registration. Or name **Allowed email domains**: only those come in straight
   away, everyone else waits. With neither, the provider lets in whoever it
-  knows, and a warning under its switches says so.
+  knows, and a warning under its switches says so. Both apply only while
+  **admin approval** is off. While it is on, every first sign-in waits, and the
+  provider's card says so.
 
 Providers are stored in Mongo and apply immediately. See
 [Authentication](/en/authentication.html) and [Single sign-on](/en/sso.html).

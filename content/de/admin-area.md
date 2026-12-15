@@ -111,7 +111,8 @@ was diese Plattform anbietet.
   App Store und bei Google Play sowie für die DSGVO. Überschreibt
   `HINATA_PRIVACY_POLICY_URL`.
 - **Anmeldung**: lokale Anmeldung, Selbstregistrierung und Freigabe durch die
-  Administration. Lässt die Selbstregistrierung Menschen ohne Freigabe herein,
+  Administration. Die Freigabe gilt für Registrierungen und für das erste
+  Anmelden über SSO. Lässt die Selbstregistrierung Menschen ohne Freigabe herein,
   sagt ein Hinweis unter den Schaltern, was das bedeutet (siehe **Wer
   hereinkommt** unten).
 - **Plattform-Verhalten**: mehrere Personen an einem Vorgang, Antworten per
@@ -249,7 +250,9 @@ Hier legst du fest, wie sich Personen anmelden:
 - je Anbieter **Neue Konten brauchen eine Freigabe**: Das erste Anmelden wartet
   wie eine Registrierung. Oder du nennst **Erlaubte E-Mail-Domains**: Nur diese
   kommen gleich herein, alle anderen warten. Ohne beides lässt der Anbieter
-  herein, wen er kennt, und ein Hinweis unter seinen Schaltern sagt das.
+  herein, wen er kennt, und ein Hinweis unter seinen Schaltern sagt das. Beides
+  wirkt nur, solange die **Admin-Genehmigung** aus ist. Ist sie an, wartet jedes
+  erste Anmelden, und die Karte des Anbieters sagt das.
 
 Anbieter werden in Mongo gespeichert und wirken sofort. Siehe
 [Authentifizierung](/de/authentication.html) und [Single Sign-on](/de/sso.html).

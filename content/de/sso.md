@@ -63,7 +63,9 @@ OIDC ist das empfohlene Protokoll für moderne IdPs (Keycloak, Authentik, Entra 
 
 ## Provisioning und Zugriff
 
-Beim ersten SSO-Login entsteht ein Hinata-Benutzer. Danach gilt das normale Modell:
+Beim ersten SSO-Login entsteht ein Hinata-Benutzer. Ob er gleich hereinkommt, entscheidet zuerst der Schalter **Freigabe durch Admin erforderlich** im Abschnitt **Plattform**: Ist er an, wartet jede erste Anmeldung über OpenID Connect, OAuth 2.0, SAML und LDAP auf eine Freigabe, wie eine Registrierung, auch bei einer erlaubten Domain. Erst wenn er aus ist, gilt die Einstellung des Anbieters (**Neue Konten brauchen eine Freigabe**, **Erlaubte E-Mail-Domains**). Kerberos und CAS warten immer. Wer schon ein Konto hat, ist davon nicht betroffen.
+
+Danach gilt das normale Modell:
 
 - Projekt- und Teammitgliedschaft bestimmen, was die Person sieht (Projektzugriff pro Mitglied über Teams).
 - Für den Adminbereich ist `ADMIN` nötig.
