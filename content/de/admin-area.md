@@ -96,8 +96,8 @@ Admin einmalig auch Moderator, damit Meldungen von Anfang an jemanden
 erreichen. Auch das steht je Person im Audit-Protokoll. Die Benachrichtigung
 empfiehlt, die Rolle an Personen zu geben, die nicht die Plattform betreiben.
 
-Ist die Selbstregistrierung mit Admin-Genehmigung aktiv (siehe unten), warten neue
-Anmeldungen hier, bis ein Admin sie freigibt.
+Ist **Freigabe durch Admin erforderlich** an (siehe unten), warten neue
+Registrierungen und erste Anmeldungen über SSO hier, bis ein Admin sie freigibt.
 
 ### Plattform
 
@@ -111,7 +111,8 @@ was diese Plattform anbietet.
   App Store und bei Google Play sowie für die DSGVO. Überschreibt
   `HINATA_PRIVACY_POLICY_URL`.
 - **Anmeldung**: lokale Anmeldung, Selbstregistrierung und Freigabe durch die
-  Administration. Lässt die Selbstregistrierung Menschen ohne Freigabe herein,
+  Administration. Die Freigabe gilt für Registrierungen und für das erste
+  Anmelden über SSO. Lässt die Selbstregistrierung Menschen ohne Freigabe herein,
   sagt ein Hinweis unter den Schaltern, was das bedeutet (siehe **Wer
   hereinkommt** unten).
 - **Plattform-Verhalten**: mehrere Personen an einem Vorgang, Antworten per
@@ -243,13 +244,18 @@ Betreiber verlangt und wie die Jahreszahlen funktionieren, steht unter
 Hier legst du fest, wie sich Personen anmelden:
 
 - **lokale Authentifizierung**, **Selbstregistrierung** und
-  **Admin-Genehmigung** ein- oder ausschalten
+  **Freigabe durch Admin erforderlich** ein- oder ausschalten
 - **SSO-Anbieter** registrieren: OpenID Connect, OAuth 2.0, SAML 2.0 und LDAP
   (Synology SSO, Keycloak, Authentik, Azure AD, Google, …)
 - je Anbieter **Neue Konten brauchen eine Freigabe**: Das erste Anmelden wartet
   wie eine Registrierung. Oder du nennst **Erlaubte E-Mail-Domains**: Nur diese
   kommen gleich herein, alle anderen warten. Ohne beides lässt der Anbieter
-  herein, wen er kennt, und ein Hinweis unter seinen Schaltern sagt das.
+  herein, wen er kennt, und ein Hinweis unter seinen Schaltern sagt das. Beides
+  wirkt nur, solange **Freigabe durch Admin erforderlich** aus ist. Ist der
+  Schalter an, wartet jedes erste Anmelden, und die Karte des Anbieters sagt das.
+  Er gilt für Registrierung und SSO gemeinsam: Wer Domains direkt hereinlassen
+  will, schaltet ihn aus und dafür die Selbstregistrierung ab oder lässt sie
+  offen.
 
 Anbieter werden in Mongo gespeichert und wirken sofort. Siehe
 [Authentifizierung](/de/authentication.html) und [Single Sign-on](/de/sso.html).

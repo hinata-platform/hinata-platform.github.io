@@ -93,8 +93,8 @@ becomes a moderator once, so that reports reach somebody from the start. That
 too is recorded for each person in the audit log. The notification suggests
 handing the role to people who do not run the platform.
 
-When self-registration with admin approval is on (see below), new sign-ups wait
-here until an admin lets them in.
+When **Require admin approval** is on (see below), new sign-ups and first
+sign-ins through SSO wait here until an admin lets them in.
 
 ### Platform
 
@@ -107,7 +107,8 @@ platform offers.
 - **Privacy policy URL**: the link the app shows. Required for App Store and
   Play releases and for GDPR. Overrides `HINATA_PRIVACY_POLICY_URL`.
 - **Sign-in**: local authentication, self-registration and admin approval.
-  While self-registration lets people in without approval, a warning under the
+  Approval covers registrations and the first sign-in through SSO. While
+  self-registration lets people in without approval, a warning under the
   switches says what that means (see **Who comes in** below).
 - **Platform behaviour**: several people on one issue, replying to an issue by
   e-mail, and **project templates** (copying a project, the template marker and
@@ -231,14 +232,18 @@ figures work, is on [Moderation for operators](/en/moderation-operators.html).
 
 Set how people sign in:
 
-- turn **local authentication**, **self-registration** and **admin approval**
+- turn **local authentication**, **self-registration** and **Require admin approval**
   on or off
 - register **SSO providers**: OpenID Connect, OAuth 2.0, SAML 2.0 and LDAP
   (Synology SSO, Keycloak, Authentik, Azure AD, Google, …)
 - per provider, **New accounts need approval**: the first sign-in waits like a
   registration. Or name **Allowed email domains**: only those come in straight
   away, everyone else waits. With neither, the provider lets in whoever it
-  knows, and a warning under its switches says so.
+  knows, and a warning under its switches says so. Both apply only while
+  **Require admin approval** is off. While it is on, every first sign-in waits, and the
+  provider's card says so. The switch covers registration and SSO together: to
+  let a domain in directly, turn it off and either turn self-registration off or
+  leave it open.
 
 Providers are stored in Mongo and apply immediately. See
 [Authentication](/en/authentication.html) and [Single sign-on](/en/sso.html).

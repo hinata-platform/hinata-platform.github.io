@@ -63,7 +63,9 @@ OIDC is the recommended protocol for modern IdPs (Keycloak, Authentik, Entra ID,
 
 ## Provisioning and access
 
-A first SSO login provisions a Hinata user. After that the usual model applies:
+A first SSO login provisions a Hinata user. Whether they get in straight away is decided first by **Require admin approval** under **Platform**: while it is on, every first sign-in through OpenID Connect, OAuth 2.0, SAML and LDAP waits for approval, as a registration does, even from an allowed domain. Only while it is off does the provider's own setting apply (**New accounts need approval**, **Allowed email domains**). People who already have an account or join through an invitation are not affected.
+
+After that the usual model applies:
 
 - Project and team membership decide what the person can see (teams' per-member project access).
 - The Admin area requires `ADMIN`.
