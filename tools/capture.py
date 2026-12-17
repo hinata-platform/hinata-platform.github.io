@@ -131,6 +131,29 @@ SCROLLS = {
 # is given.
 WIDTHS = {"shot-timesheet": 1780}
 
+# These shots were published from a 1440 x 1300 window: their page runs on
+# below 900 px (the second sprint, the lower Gantt rows, the rest of a form),
+# and a retake at the default height would cut that off. Height, like the
+# width above, so the app lays the page out for the window it is given.
+HEIGHTS = {n: 1300 for n in (
+    "shot-2fa-scan", "shot-2fa-verify", "shot-account-change-email",
+    "shot-account-delete-confirm", "shot-account-edit-profile",
+    "shot-account-password-reset", "shot-attachment-viewer",
+    "shot-attachments", "shot-board-complete-sprint", "shot-board-filter",
+    "shot-board-new-dialog", "shot-board-quick-create", "shot-board",
+    "shot-comment-attach-menu", "shot-comment-mention", "shot-comment-menu",
+    "shot-comment-reactions", "shot-comments", "shot-gantt-conflict",
+    "shot-gantt-critical-path", "shot-gantt-links", "shot-gantt",
+    "shot-issue-dates", "shot-issue-link-composer", "shot-issue-link-types",
+    "shot-issue-link", "shot-kb-chip-preview", "shot-kb-new-article",
+    "shot-kb-new-space", "shot-kb-text-style", "shot-kb-tree-menu",
+    "shot-knowledge-article", "shot-knowledge", "shot-notification-matrix",
+    "shot-notifications", "shot-project-delete", "shot-project-settings",
+    "shot-server-manager", "shot-settings", "shot-team-add-members",
+    "shot-team-add-project", "shot-team", "shot-time-date", "shot-watched",
+    "shot-weekly-summary", "shot-workflow-state-migrate",
+)}
+
 # The two screens the signed-in app can never reach, captured in their own
 # browser contexts (see capture_gate_shots).
 GATE_SHOTS = ("shot-connect-server", "shot-sign-in")
@@ -3099,6 +3122,8 @@ def main(frames_only=False, only=None):
             undo = []
             if WIDTHS.get(name):
                 undo.append(wider(page, WIDTHS[name]))
+            if HEIGHTS.get(name):
+                undo.append(taller(page, HEIGHTS[name]))
             step = ACTIONS.get(name)
             if step:
                 try:
