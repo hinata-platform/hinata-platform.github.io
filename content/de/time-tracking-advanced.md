@@ -123,7 +123,7 @@ Der Stundenzettel ist hier dasselbe Raster wie im Grundmodus, mit mehr darauf:
 - **Deine Kapazität** stellt deine geplanten Stunden, abzüglich Feiertage und Abwesenheiten, neben das, was du gebucht hast. Nur du siehst das.
 - Mit Freigaben folgt das Raster deinem Freigabezeitraum und zeigt darüber dessen Stand.
 
-![Der Stundenzettel im Zeiterfassungsmodul](/assets/img/shot-timesheet.png)
+![Der Stundenzettel im Zeiterfassungsmodul](/assets/img/shot-time-timesheet.png)
 *Der Stundenzettel für einen Monat.*
 
 ## Tags

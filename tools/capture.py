@@ -29,7 +29,9 @@ feed produced by the *other* demo accounts (all through the ordinary API). It
 also takes the two gate screens — "Connect to your server" and sign-in — in
 their own token-less browser contexts, and re-renders the landing page's framed
 hero images (frame-macbook.png / frame-iphone.png) via
-hinata-app/tool/device_frames.py.
+hinata-app/tool/device_frames.py. The shots of the time tracking module
+(TIME_MODULE_SHOTS) are taken in a second pass with the module switched on
+through the admin settings, which are put back as they were afterwards.
 
 Run:  <venv>/bin/python tools/capture.py
 """
@@ -153,6 +155,22 @@ HEIGHTS = {n: 1300 for n in (
     "shot-team-add-project", "shot-team", "shot-time-date", "shot-watched",
     "shot-weekly-summary", "shot-workflow-state-migrate",
 )}
+
+# Shots of the time tracking module (advanced time tracking). The rest of the
+# guide is the app without it: its sidebar reads "Timesheet", with the module
+# on it reads "Time tracking", and /reports and /timesheet lead into the module
+# instead. main() takes the other shots with the module off, then switches it
+# on for these and puts the server's own setting back afterwards, so one run
+# gets both right whatever the demo server was started with.
+TIME_MODULE_SHOTS = frozenset((
+    "shot-admin", "shot-dashboard", "shot-dashboard-customize",
+    "shot-dashboard-hero-board-picker", "shot-reports",
+    "shot-reports-breakdowns", "shot-reports-project-picker",
+    "shot-reports-period", "shot-reports-period-days",
+    "shot-reports-period-picker", "shot-reports-period-applied",
+    "shot-reports-export-menu", "shot-mobile-reports-period-picker",
+    "shot-time-entries", "shot-time-reports-sorted",
+))
 
 # The two screens the signed-in app can never reach, captured in their own
 # browser contexts (see capture_gate_shots).
@@ -1071,6 +1089,30 @@ def english_sso_name(access):
         requests.put(f"{API}/api/v1/admin/settings", headers=fresh, json=body,
                      timeout=20).raise_for_status()
     return restore
+
+
+def time_module_switch(access):
+    """Switch the time tracking module from outside the app, and hand back the
+    switch and the undo.
+
+    The module is an admin setting (timeTracking.advancedEnabled; null means the
+    server's environment decides), written like the SSO name above: the whole
+    settings document read back, one field changed. Every write signs in again,
+    because the undo runs at the end of a run that outlives an access token."""
+    def write(value):
+        h = {"Authorization": f"Bearer {login()[0]}"}
+        r = requests.get(f"{API}/api/v1/admin/settings", headers=h, timeout=15)
+        r.raise_for_status()
+        body = r.json()
+        body.setdefault("timeTracking", {})["advancedEnabled"] = value
+        requests.put(f"{API}/api/v1/admin/settings", headers=h, json=body,
+                     timeout=20).raise_for_status()
+
+    h = {"Authorization": f"Bearer {access}"}
+    r = requests.get(f"{API}/api/v1/admin/settings", headers=h, timeout=15)
+    r.raise_for_status()
+    original = (r.json().get("timeTracking") or {}).get("advancedEnabled")
+    return write, (lambda: write(original))
 
 
 # =============================================================================
@@ -2141,14 +2183,6 @@ def _time_date(page, ids):
     return lambda: (dismiss(page, "Cancel"), dismiss(page, "Cancel"))
 
 
-@action("shot-time-entries")
-def _time_entries(page, ids):
-    # No clicking: the Timeline card carries both "spent of estimate" and the
-    # entry list, and the entries are several people's, not just yours.
-    scroll(page, 700, at=(1200, 600))
-    return None
-
-
 # --- collaboration -----------------------------------------------------------
 
 @action("shot-comment-menu")
@@ -2606,7 +2640,6 @@ def shots(ids):
         ("shot-issue-move", DESKTOP, issue),
         ("shot-issue-watch-panel", DESKTOP, issue),
         ("shot-issue-link", DESKTOP, issue),
-        ("shot-time-entries", DESKTOP, issue),
         ("shot-time-log", DESKTOP, issue),
         ("shot-time-date", DESKTOP, issue),
         ("shot-attachments", DESKTOP, issue),
@@ -2643,6 +2676,7 @@ def shots(ids):
         ("shot-reports-period-applied", DESKTOP, "/reports"),
         ("shot-reports-export-menu", DESKTOP, "/reports"),
         ("shot-time-reports-sorted", DESKTOP, "/time/reports?tab=summary"),
+        ("shot-time-entries", DESKTOP, "/time"),
         ("shot-knowledge", DESKTOP, "/knowledge"),
         ("shot-kb-new-space", DESKTOP, "/knowledge"),
         ("shot-kb-new-article", DESKTOP, "/knowledge"),
@@ -3162,20 +3196,33 @@ def main(frames_only=False, only=None):
                     reload_app(page)
         ctx.close()
 
-    desktop = [s for s in todo if s[1] == DESKTOP]
-    mobile = [s for s in todo if s[1] == MOBILE]
+    plain = [s for s in todo if s[0] not in TIME_MODULE_SHOTS]
+    module = [s for s in todo if s[0] in TIME_MODULE_SHOTS]
     undo_sso = english_sso_name(access) if "shot-sign-in" in gates else (lambda: None)
+    switch_module, undo_module = time_module_switch(access)
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=HEADLESS, args=args)
         try:
             if gates:
                 capture_gate_shots(browser, staging, record)
-            capture_group(browser, desktop)
-            capture_group(browser, mobile)
-            if not only:
-                frame_heroes(browser, seed)
+            # Each group boots its own context, and the app reads the module
+            # flag at boot, so a switch takes effect for every group after it.
+            if plain:
+                switch_module(False)
+                capture_group(browser, [s for s in plain if s[1] == DESKTOP])
+                capture_group(browser, [s for s in plain if s[1] == MOBILE])
+                if not only:
+                    frame_heroes(browser, seed)
+            if module:
+                switch_module(True)
+                capture_group(browser, [s for s in module if s[1] == DESKTOP])
+                capture_group(browser, [s for s in module if s[1] == MOBILE])
         finally:
             browser.close()
+            try:
+                undo_module()
+            except Exception as e:
+                print(f"  (could not restore the time tracking setting: {_why(e)})")
     httpd.shutdown()
     missing = [(n, why) for n, ok, why in results if not ok]
     print(f"\n{len(results) - len(missing)}/{len(results)} shots captured → {OUT_DIR}")
