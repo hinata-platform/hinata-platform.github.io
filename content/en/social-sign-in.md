@@ -54,7 +54,7 @@ Apple sends the name only with the very first sign-in. Without it, Hinata uses t
 
 ### If you hide your address from Apple
 
-Apple offers to hide your own address. The account then gets a relay address such as `abc123@privaterelay.appleid.com`. Apple forwards mail sent there to your inbox, but only from senders registered with Apple. If your server cannot deliver there, you get notifications in the app and as push, but no email. Under **Account → Email & security** you can enter another address. The change asks for your password or the code from your authenticator app. If your account has neither, the email for setting a password does not arrive either. In that case set up two-factor authentication under **Account → Email & security**, sign out and sign in again with Apple. You then confirm the change with the code.
+Apple offers to hide your own address. The account then gets a relay address such as `abc123@privaterelay.appleid.com`. Apple forwards mail sent there to your inbox, but only from senders registered with Apple. If your server cannot deliver there, you get notifications in the app and as push, but no email. Under **Account → Email & security** you can enter another address. The change asks for your password or the code from your authenticator app. If your account has neither, you confirm by signing in with Apple once more: tap **Continue with Apple** in the dialog. The confirmation link then goes to the new address.
 
 ### If there already is an account with your address
 
