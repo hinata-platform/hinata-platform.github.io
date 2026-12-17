@@ -273,3 +273,4 @@ vorher jemand anderen zum Administrator.
 - [Erste Schritte](/de/guide-start.html): Anmelden und der erste Tag
 - [Auf dem Handy](/de/guide-mobile.html): mobiles Layout und mehrere Server
 - [Authentifizierung](/de/authentication.html): Passwörter und 2FA aus Sicht des Betreibers
+- [Anmeldung mit Apple und Google](/de/social-sign-in.html): Apple oder Google mit deinem Konto verknüpfen und wieder trennen

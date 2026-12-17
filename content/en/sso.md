@@ -135,6 +135,7 @@ Personal access tokens and connected AI clients stay. Check the audit log of acc
 
 ## Where to go next
 
+- **[Sign in with Apple and Google](/en/social-sign-in.html):** sign-in with an Apple Account or Google Account through Hinata Connect, without an identity provider of your own.
 - **[Authentication](/en/authentication.html):** local credentials, 2FA and the AuthPolicy flags you pair with SSO.
 - **[Security model](/en/security.html):** how tokens, headers and rate limiting protect the whole surface.
 - **[Reverse proxy & TLS](/en/reverse-proxy.html):** get the public host and forwarded headers right so callbacks land.

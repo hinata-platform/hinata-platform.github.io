@@ -135,6 +135,7 @@ Persönliche Zugriffstoken und verbundene KI-Clients bleiben bestehen. Prüfe im
 
 ## Wie geht es weiter
 
+- **[Anmeldung mit Apple und Google](/de/social-sign-in.html):** Anmeldung mit Apple-Account oder Google-Konto über hinata Connect, ohne eigenen Identity Provider.
 - **[Authentifizierung](/de/authentication.html):** lokale Zugangsdaten, 2FA und die AuthPolicy-Flags, die du mit SSO kombinierst.
 - **[Sicherheitsmodell](/de/security.html):** wie Tokens, Header und Rate Limiting die gesamte Angriffsfläche schützen.
 - **[Reverse Proxy & TLS](/de/reverse-proxy.html):** öffentlichen Host und weitergeleitete Header richtig setzen, damit Callbacks ankommen.

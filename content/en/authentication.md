@@ -125,5 +125,6 @@ The same `/settings` screen is where users manage their own account:
 ## Where to go next
 
 - **[Single sign-on](/en/sso.html)**: replace or complement local login with OIDC, OAuth 2.0, SAML 2.0 or LDAP.
+- **[Sign in with Apple and Google](/en/social-sign-in.html)**: sign-in and registration with Apple or Google, off by default.
 - **[Security model](/en/security.html)**: JWT design, rate limiting, login lockout, headers and the OWASP mapping.
 - **[Admin area](/en/admin-area.html)**: where the AuthPolicy flags, user approval and app settings live.

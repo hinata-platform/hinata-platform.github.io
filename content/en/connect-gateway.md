@@ -59,3 +59,4 @@ Hinata Connect is run by the provider of the app. For authorities and for everyb
 - Ship your own client: [Branding & custom clients](/en/self-hosted-app.html).
 - Configure delivery channels: [Notifications](/en/notifications.html).
 - Review link handling: [The apps](/en/clients.html).
+- Sign-in with Apple and Google, which runs through Connect: [Sign in with Apple and Google](/en/social-sign-in.html).

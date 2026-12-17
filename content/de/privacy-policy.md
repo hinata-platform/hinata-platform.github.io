@@ -5,7 +5,7 @@ description: Datenschutzerklärung der App Hinata nach Art. 13 und 14 DSGVO mit 
 
 # Datenschutzerklärung
 
-*Stand: 24. Oktober 2026*
+*Stand: 17. Dezember 2026*
 
 Nach Art. 13 und 14 der Datenschutz-Grundverordnung (DSGVO) informieren wir Sie hier über die Datenverarbeitung bei der Nutzung der Anwendung Hinata („App“).
 
@@ -54,15 +54,29 @@ Wenn Sie Push-Benachrichtigungen aktivieren, werden sie über eine zentrale Weit
 - eine Push-Kennung für Ihr Gerät oder Ihre Installation (FCM-Token),
 - den Inhalt der jeweiligen Benachrichtigung. Das geschieht ausschließlich vorübergehend zum Zweck der Zustellung. Der Herausgeber speichert Benachrichtigungsinhalte nicht dauerhaft.
 
-Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung, die Sie durch das Aktivieren der Push-Benachrichtigungen erteilen). Push-Benachrichtigungen sind freiwillig. Sie können sie jederzeit in den Systemeinstellungen Ihres Geräts oder in den Benachrichtigungseinstellungen der App deaktivieren. Ohne Push-Benachrichtigungen verarbeitet der Herausgeber keinerlei Daten.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung, die Sie durch das Aktivieren der Push-Benachrichtigungen erteilen). Push-Benachrichtigungen sind freiwillig. Sie können sie jederzeit in den Systemeinstellungen Ihres Geräts oder in den Benachrichtigungseinstellungen der App deaktivieren. Ohne Push-Benachrichtigungen verarbeitet der Herausgeber dafür keinerlei Daten.
+
+## § 5a Anmeldung mit Apple oder Google (Hinata Connect)
+
+Bietet der Betreiber Ihrer Serverinstanz die Anmeldung mit Apple oder Google an und nutzen Sie sie, läuft die Anmeldung über Hinata Connect, das der Herausgeber der App betreibt. Dabei verarbeitet der Herausgeber:
+
+- die Antwort von Apple bzw. Google auf Ihre Anmeldung: eine Kennung Ihres Kontos bei Apple bzw. Google, Ihre E-Mail-Adresse und ob sie bestätigt ist, bei Apple gegebenenfalls Ihren Namen und ob es sich um eine private Weiterleitungsadresse von Apple handelt, bei Google gegebenenfalls die Domain Ihrer Organisation,
+- bei Apple zusätzlich einen Schlüssel, mit dem die Anmeldung später widerrufen werden kann (Refresh Token),
+- für die Dauer des Anmeldevorgangs ein technisch notwendiges Cookie im Browser, das den Vorgang an Ihren Browser bindet.
+
+Zweck ist allein, die Antwort von Apple bzw. Google zu prüfen und das geprüfte Ergebnis an die Serverinstanz weiterzugeben, bei der Sie die Anmeldung begonnen haben, sowie die Anmeldung mit Apple zu widerrufen, wenn Sie Ihr Konto löschen oder Apple trennen. Hinata Connect gibt die Kennung nicht im Original weiter, sondern als eine nur für diese Instanz abgeleitete Kennung. Den Schlüssel für den Widerruf gibt Hinata Connect verschlüsselt an die Instanz weiter, die ihn bei Ihrem Konto ablegt; lesen kann ihn nur Hinata Connect.
+
+Hinata Connect speichert keine Personen. Ein Anmeldevorgang wird spätestens nach zehn Minuten gelöscht, das Cookie verfällt nach derselben Zeit. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (die von Ihnen gewählte Anmeldung) und für das Cookie § 25 Abs. 2 Nr. 2 TDDDG (technische Erforderlichkeit). Die Anmeldung mit Apple oder Google ist freiwillig; die Anmeldung mit Passwort bleibt möglich, soweit die Instanz sie anbietet.
+
+Apple (Apple Distribution International Ltd., Irland) und Google (Google Ireland Limited, Irland) verarbeiten Ihre Daten bei der Anmeldung als eigene Verantwortliche nach ihren eigenen Datenschutzbestimmungen. Was nach der Anmeldung mit Ihrem Konto geschieht, verantwortet der Betreiber der Instanz (§ 2).
 
 ## § 6 Datenübermittlung in Drittländer
 
-Wenn Firebase Cloud Messaging genutzt wird (§ 5), kann die Google LLC Daten in den USA verarbeiten. Die Google LLC ist unter dem EU-U.S. Data Privacy Framework zertifiziert. Ergänzend dienen Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO) als geeignete Garantien. Darüber hinaus übermittelt der Herausgeber der App keine Daten in Drittländer. Ob und wohin der Betreiber Ihrer Serverinstanz Daten übermittelt, steht in dessen Datenschutzhinweisen.
+Wenn Firebase Cloud Messaging genutzt wird (§ 5), kann die Google LLC Daten in den USA verarbeiten. Bei der Anmeldung mit Apple oder Google (§ 5a) können auch Apple Inc. und Google LLC Daten in den USA verarbeiten; das richtet sich nach deren Datenschutzbestimmungen. Die Google LLC ist unter dem EU-U.S. Data Privacy Framework zertifiziert. Ergänzend dienen Standardvertragsklauseln der Europäischen Kommission (Art. 46 Abs. 2 lit. c DSGVO) als geeignete Garantien. Darüber hinaus übermittelt der Herausgeber der App keine Daten in Drittländer. Ob und wohin der Betreiber Ihrer Serverinstanz Daten übermittelt, steht in dessen Datenschutzhinweisen.
 
 ## § 7 Speicherdauer
 
-Der Herausgeber der App speichert personenbezogene Daten nur, soweit und solange das für die Zustellung von Push-Benachrichtigungen erforderlich ist (§ 5). Push-Kennungen werden gelöscht, wenn sie ungültig werden oder Sie Push-Benachrichtigungen deaktivieren.
+Der Herausgeber der App speichert personenbezogene Daten nur, soweit und solange das für die Zustellung von Push-Benachrichtigungen (§ 5) oder für einen laufenden Anmeldevorgang mit Apple oder Google (§ 5a, höchstens zehn Minuten) erforderlich ist. Push-Kennungen werden gelöscht, wenn sie ungültig werden oder Sie Push-Benachrichtigungen deaktivieren.
 
 Die lokalen Daten auf Ihrem Gerät (§ 3) können Sie jederzeit selbst löschen, indem Sie die Daten der App löschen oder die App deinstallieren. Für die Speicherdauer serverseitiger Daten ist der jeweilige Instanzbetreiber verantwortlich.
 
@@ -70,7 +84,7 @@ Die lokalen Daten auf Ihrem Gerät (§ 3) können Sie jederzeit selbst löschen,
 
 Nach der DSGVO haben Sie insbesondere diese Rechte: Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21) und Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3).
 
-- Für die in dieser Erklärung beschriebene Verarbeitung (App, Zustellung von Push-Benachrichtigungen) wenden Sie sich an die Kontaktadresse in § 1.
+- Für die in dieser Erklärung beschriebene Verarbeitung (App, Zustellung von Push-Benachrichtigungen, Anmeldung mit Apple oder Google über Hinata Connect) wenden Sie sich an die Kontaktadresse in § 1.
 - Für Konto- und Inhaltsdaten auf einer Serverinstanz ist der jeweilige Betreiber der richtige Ansprechpartner. Je nach Instanz bietet die App dafür Funktionen zur Selbstbedienung direkt in der App, z. B. Datenauskunft und Datenexport nach Art. 15 DSGVO und Kontolöschung nach Art. 17 DSGVO. Diese Anfragen bearbeitet die jeweilige Instanz.
 
 Unbeschadet anderer Rechtsbehelfe haben Sie nach Art. 77 DSGVO das Recht, sich bei einer Aufsichtsbehörde für den Datenschutz zu beschweren, insbesondere in dem Mitgliedstaat Ihres Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes.

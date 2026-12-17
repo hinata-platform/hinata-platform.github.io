@@ -125,5 +125,6 @@ Unter `/settings` verwalten Benutzer ihr Konto selbst:
 ## Wie geht es weiter
 
 - **[Single Sign-on](/de/sso.html)**: lokales Login durch OIDC, OAuth 2.0, SAML 2.0 oder LDAP ersetzen oder ergänzen.
+- **[Anmeldung mit Apple und Google](/de/social-sign-in.html)**: Anmeldung und Registrierung mit Apple oder Google, ab Werk aus.
 - **[Sicherheitsmodell](/de/security.html)**: JWT-Design, Rate Limiting, Login-Sperre, Header und das OWASP-Mapping.
 - **[Adminbereich](/de/admin-area.html)**: wo AuthPolicy-Flags, Benutzerfreigabe und App-Einstellungen liegen.

@@ -454,6 +454,13 @@
      }
     ],
     [
+     "social-sign-in",
+     {
+      "en": "Sign in with Apple and Google",
+      "de": "Anmeldung mit Apple und Google"
+     }
+    ],
+    [
      "security",
      {
       "en": "Security model",
