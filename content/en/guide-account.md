@@ -267,3 +267,4 @@ someone else an administrator first.
 - [Getting started](/en/guide-start.html): signing in and your first day
 - [On your phone](/en/guide-mobile.html): the mobile layout and several servers
 - [Authentication](/en/authentication.html): passwords and 2FA from the operator's side
+- [Sign in with Apple and Google](/en/social-sign-in.html): link Apple or Google to your account and unlink it again

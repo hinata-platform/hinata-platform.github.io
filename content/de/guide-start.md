@@ -92,6 +92,10 @@ Ein zusätzlicher Bildschirm **Zwei-Faktor-Authentifizierung** fragt nach dem **
 
 Tippe auf **Weiter mit …** (mit dem Namen eures Identitätsanbieters). Du meldest dich im Browser wie gewohnt an und landest angemeldet in Hinata. Erlaubt ein Server nur Single Sign-on, sagt der Anmeldebildschirm das und zeigt kein Passwortfeld.
 
+### Mit Apple oder Google
+
+Hat deine Administration es eingeschaltet, stehen auf dem Anmeldebildschirm **Mit Apple anmelden** und **Über Google anmelden**. Beim ersten Mal entsteht dein Konto, danach landest du immer darin. Gibt es schon ein Konto mit deiner Adresse, fragt Hinata, ob du es verknüpfen willst. Dann meldest du dich einmal wie gewohnt an, und Hinata verknüpft Apple oder Google danach mit diesem Konto. Mehr dazu: [Anmeldung mit Apple und Google](/de/social-sign-in.html).
+
 ### Wenn du noch kein Konto hast
 
 Erlaubt der Server es, legst du mit **Konto erstellen** selbst eins an. Sonst kommen nur Eingeladene hinein. Meist bestätigst du zuerst deine E-Mail-Adresse. Auf strengeren Servern muss dich die Administration zusätzlich freigeben.

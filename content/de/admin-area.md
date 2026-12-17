@@ -101,8 +101,8 @@ Registrierungen und erste Anmeldungen über SSO hier, bis ein Admin sie freigibt
 
 ### Plattform
 
-Drei Karten: welche Clients dein Server annimmt, wie sich Menschen anmelden und
-was diese Plattform anbietet.
+Vier Karten: welche Clients dein Server annimmt, wie sich Menschen anmelden, ob
+sie das auch mit Apple oder Google können, und was diese Plattform anbietet.
 
 - **Mindestversion** (`minVersion`): die
   [Versionssperre](/de/clients.html#versionssperre). Ältere Clients müssen
@@ -115,6 +115,9 @@ was diese Plattform anbietet.
   Anmelden über SSO. Lässt die Selbstregistrierung Menschen ohne Freigabe herein,
   sagt ein Hinweis unter den Schaltern, was das bedeutet (siehe **Wer
   hereinkommt** unten).
+- **Anmeldung mit Social Sign-In**: je ein Schalter für Apple und Google. Ab
+  Werk aus, braucht hinata Connect, und Google gibt es nur zusammen mit Apple.
+  Siehe [Anmeldung mit Apple und Google](/de/social-sign-in.html).
 - **Plattform-Verhalten**: mehrere Personen an einem Vorgang, Antworten per
   E-Mail und **Projektvorlagen** (Projekte kopieren, das Vorlagen-Kennzeichen
   und Fristen als Versatz zum Termin des Projekts). Aus lassen heißt: Projekte

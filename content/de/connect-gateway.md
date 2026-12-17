@@ -59,3 +59,4 @@ Hinata Connect betreibt der Anbieter der App. Für Behörden und für alle, die 
 - Eigenen Client veröffentlichen: [Branding & eigene Clients](/de/self-hosted-app.html).
 - Zustellkanäle einrichten: [Benachrichtigungen](/de/notifications.html).
 - Wie die App Links verarbeitet: [Die Apps](/de/clients.html).
+- Anmeldung mit Apple und Google, die über Connect läuft: [Anmeldung mit Apple und Google](/de/social-sign-in.html).

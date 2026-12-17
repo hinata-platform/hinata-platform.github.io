@@ -92,6 +92,10 @@ An extra **Two-factor authentication** screen asks for the **6-digit code from y
 
 Press **Continue with …** (named after your identity provider). Sign in in your browser as usual and you land back in Hinata signed in. If a server allows single sign-on only, the sign-in screen says so and shows no password field.
 
+### With Apple or Google
+
+If your administrators switched it on, the sign-in screen shows **Sign in with Apple** and **Sign in with Google**. The first time creates your account, and after that you always land in it. If there already is an account with your address, Hinata asks whether you want to link it. You then sign in once the usual way, and Hinata links Apple or Google to that account. More: [Sign in with Apple and Google](/en/social-sign-in.html).
+
 ### If you don't have an account yet
 
 If the server allows it, **Create account** lets you make one. Otherwise only invited people get in. You usually confirm your e-mail address first. On stricter servers an administrator also has to approve you.

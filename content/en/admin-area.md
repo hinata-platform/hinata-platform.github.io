@@ -98,8 +98,8 @@ sign-ins through SSO wait here until an admin lets them in.
 
 ### Platform
 
-Three cards: what clients your server accepts, how people sign in, and what this
-platform offers.
+Four cards: what clients your server accepts, how people sign in, whether they
+can also use Apple or Google, and what this platform offers.
 
 - **Minimum version** (`minVersion`): the
   [version gate](/en/clients.html#version-gate). Older clients are forced to
@@ -110,6 +110,9 @@ platform offers.
   Approval covers registrations and the first sign-in through SSO. While
   self-registration lets people in without approval, a warning under the
   switches says what that means (see **Who comes in** below).
+- **Social sign-in**: one switch for Apple and one for Google. Off
+  by default, needs Hinata Connect, and Google only comes together with Apple.
+  See [Sign in with Apple and Google](/en/social-sign-in.html).
 - **Platform behaviour**: several people on one issue, replying to an issue by
   e-mail, and **project templates** (copying a project, the template marker and
   deadlines kept as an offset from the project's event date). Left off, projects

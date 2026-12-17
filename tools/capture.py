@@ -736,6 +736,7 @@ def iphone_hero_from_simulator(access, refresh):
         access_key: access,
         refresh_key: refresh,
         "flutter.onboarding_done": True,
+        "flutter.app_terms_accepted.v1": True,
         "flutter.locale": "en",
         "flutter.screenshot_route": "/dashboard",
     })
@@ -2770,6 +2771,9 @@ def init_script(access=None, refresh=None, server=API):
     screens, which are only themselves while nobody is signed in."""
     prefs = {
         "flutter.onboarding_done": True,
+        # The app's own terms, agreed once per install: without it every
+        # screen, the two gate screens included, opens on /terms.
+        "flutter.app_terms_accepted.v1": True,
         "flutter.locale": "en",
         "flutter.theme_mode": "light",
     }
