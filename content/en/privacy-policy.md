@@ -27,7 +27,7 @@ No data protection officer is legally required or appointed.
 
 Hinata is a project and issue management application that organizations **self-host on their own infrastructure**. The App connects exclusively to the server instance whose address you or your organization enter.
 
-- The **App publisher** (Section 1) only provides the application software. He does not operate any server instance, does not store any account or content data, and has no access to the data you transmit to a server instance through the App.
+- The **App publisher** (Section 1) only provides the application software. He does not operate any server instance, does not store any account or content data, and has no access to the data you transmit to a server instance through the App. The only exception is the transient forwarding through Hinata Connect described in Sections 5 and 5a.
 - The **operator of the respective server instance** (e.g. your organization) is the sole controller within the meaning of the GDPR for all server-side data processing. This covers in particular accounts, content (projects, issues, comments, attachments, time tracking, knowledge base), reports, moderation decisions, blocks, agreements to the house rules, server logs, e-mail delivery (the operator configures its own e-mail or SMTP provider) and the storage and hosting infrastructure used.
 
 For access, erasure and all other data subject rights concerning data stored on an instance, please contact the operator of your instance. Its privacy notice applies.
@@ -45,7 +45,7 @@ This data stays on your device and is not transmitted to the App publisher. The 
 
 ## 4. Communication with the server instance you choose
 
-All data you enter in the App (e.g. credentials, content, comments, files, voice messages) is transmitted by the App directly and transport-encrypted (TLS/HTTPS) to the server instance you selected. The App publisher is not involved in this transmission and cannot access it. The controller for the processing of this data is exclusively the operator of the instance (Section 2). This includes reports, blocks and your agreement to the house rules: they go to the operator and its moderation, not to the App publisher.
+All data you enter in the App (e.g. credentials, content, comments, files, voice messages) is transmitted by the App directly and transport-encrypted (TLS/HTTPS) to the server instance you selected. The App publisher is not involved in this transmission and cannot access it, except for the forwarding through Hinata Connect described in Sections 5 and 5a. The controller for the processing of this data is exclusively the operator of the instance (Section 2). This includes reports, blocks and your agreement to the house rules: they go to the operator and its moderation, not to the App publisher.
 
 ## 5. Push notifications (Hinata Connect and Firebase Cloud Messaging)
 
@@ -60,13 +60,14 @@ The legal basis is Art. 6(1)(a) GDPR (your consent, given by enabling push notif
 
 If the operator of your server instance offers sign-in with Apple or Google and you use it, the sign-in runs through Hinata Connect, which the App publisher operates. In doing so, the App publisher processes:
 
-- the answer from Apple or Google to your sign-in: an identifier of your Apple or Google account, your email address and whether it is verified, for Apple possibly your name and whether the address is a private Apple relay address, for Google possibly your organization's domain,
+- the answer from Apple or Google to your sign-in: an identifier of your Apple or Google account, your email address and whether it is verified, your name if Apple or Google sends it, for Apple also whether the address is a private Apple relay address, for Google possibly your organization's domain,
 - for Apple additionally a key with which the sign-in can be revoked later (refresh token),
-- for the duration of the sign-in a technically necessary cookie in the browser that binds the sign-in to your browser.
+- for the duration of the sign-in a technically necessary cookie in the browser that binds the sign-in to your browser,
+- the IP address of your browser, to prevent misuse (limiting the number of requests). It also appears briefly in the server's logs, which are overwritten continuously.
 
 The sole purpose is to check the answer from Apple or Google and to pass the checked result to the server instance at which you started the sign-in, and to revoke the sign-in with Apple when you delete your account or unlink Apple. Hinata Connect does not pass on the identifier itself but one derived for that instance only. Hinata Connect passes the revocation key to the instance in encrypted form, which keeps it with your account; only Hinata Connect can read it.
 
-Hinata Connect stores no people. A sign-in is deleted after ten minutes at the latest, and the cookie expires after the same time. The legal basis is Art. 6(1)(b) GDPR (the sign-in you chose) and, for the cookie, Section 25(2) No. 2 TDDDG (technical necessity). Signing in with Apple or Google is optional; signing in with a password remains possible wherever the instance offers it.
+Hinata Connect keeps this data only briefly. A sign-in is deleted after ten minutes at the latest, and the cookie expires after the same time. The legal basis is Art. 6(1)(b) GDPR (the sign-in you chose) and, for the cookie, Section 25(2) No. 2 TDDDG (technical necessity). Signing in with Apple or Google is optional; signing in with a password remains possible wherever the instance offers it.
 
 Apple (Apple Distribution International Ltd., Ireland) and Google (Google Ireland Limited, Ireland) process your data during the sign-in as controllers in their own right, under their own privacy policies. What happens with your account after the sign-in is the responsibility of the instance operator (Section 2).
 

@@ -54,7 +54,7 @@ Apple sendet den Namen nur bei der allerersten Anmeldung. Fehlt er, nimmt Hinata
 
 ### Wenn du deine Adresse bei Apple verbirgst
 
-Apple bietet an, die eigene Adresse zu verbergen. Das Konto bekommt dann eine Weiterleitungsadresse wie `abc123@privaterelay.appleid.com`. Apple leitet Mails dorthin an dein Postfach weiter, aber nur von Absendern, die bei Apple registriert sind. Kann dein Server dorthin nicht zustellen, bekommst du Benachrichtigungen in der App und per Push, aber keine Mails. Unter **Konto → E-Mail & Sicherheit** kannst du eine andere Adresse eintragen. Hat dein Konto kein Passwort, lege dort zuerst eines fest: Der Wechsel der Adresse fragt danach.
+Apple bietet an, die eigene Adresse zu verbergen. Das Konto bekommt dann eine Weiterleitungsadresse wie `abc123@privaterelay.appleid.com`. Apple leitet Mails dorthin an dein Postfach weiter, aber nur von Absendern, die bei Apple registriert sind. Kann dein Server dorthin nicht zustellen, bekommst du Benachrichtigungen in der App und per Push, aber keine Mails. Unter **Konto → E-Mail & Sicherheit** kannst du eine andere Adresse eintragen. Der Wechsel fragt dein Passwort oder den Code aus deiner Authenticator-App. Hat dein Konto beides nicht, kommt auch die Mail zum Festlegen eines Passworts nicht an. Richte dann unter **Konto → E-Mail & Sicherheit** die Zwei-Faktor-Authentifizierung ein, melde dich ab und mit Apple wieder an. Danach bestätigst du den Wechsel mit dem Code.
 
 ### Wenn es schon ein Konto mit deiner Adresse gibt
 
@@ -74,7 +74,7 @@ Konten aus dem Single Sign-on deiner Organisation (OIDC, SAML, LDAP) lassen sich
 
 Unter **Konto → E-Mail & Sicherheit** siehst du Apple und Google mit ihrem Zustand, etwa „Verknüpft seit 3. Dez.“.
 
-- **Verknüpfen**: Die App fragt zuerst dein Passwort. Hat dein Konto keins, fragt sie den Code aus deiner Authenticator-App. Danach öffnet sich Apple oder Google.
+- **Verknüpfen**: Die App fragt zuerst dein Passwort. Hat dein Konto keins, fragt sie den Code aus deiner Authenticator-App oder einen Wiederherstellungscode. Das geht nur, wenn die Zwei-Faktor-Authentifizierung schon vor deiner Anmeldung eingerichtet war; sonst melde dich einmal ab und wieder an. Ohne Passwort und ohne Zwei-Faktor-Authentifizierung lege zuerst ein Passwort fest. Danach öffnet sich Apple oder Google.
 - **Trennen**: Du kannst dich danach nicht mehr mit diesem Anbieter anmelden. Trennen geht nicht, wenn es dein einziger Weg ins Konto ist, also ohne Passwort und ohne den anderen Anbieter. Lege dann zuerst ein Passwort fest.
 
 Ein Apple- oder Google-Konto gehört auf einem Server immer nur zu einem Hinata-Konto. Jedes Verknüpfen und Trennen steht im Audit-Protokoll und schickt dir eine Sicherheitsmitteilung.
@@ -86,7 +86,7 @@ Löschst du dein Hinata-Konto, widerruft der Server über Connect auch die Anmel
 ## Welche Daten wohin gehen
 
 - **Apple und Google** erfahren, dass du dich bei der Hinata-App anmeldest. Sie senden Hinata eine Kennung, deine Adresse und beim ersten Mal deinen Namen.
-- **hinata Connect** prüft die Antwort von Apple oder Google und gibt sie an deinen Server weiter. Connect speichert keine Personen: Ein Anmeldevorgang lebt dort höchstens zehn Minuten.
+- **hinata Connect** prüft die Antwort von Apple oder Google und gibt sie an deinen Server weiter. Connect speichert diese Daten nur vorübergehend: Ein Anmeldevorgang lebt dort höchstens zehn Minuten.
 - **Dein Server** speichert die Kennung beim Konto, und zwar nicht die von Apple oder Google selbst, sondern eine nur für deinen Server abgeleitete. Zwei Server können dieselbe Person darüber nicht zusammenführen. Für den späteren Widerruf legt der Server bei Apple-Konten einen verschlüsselten Schlüssel ab, den nur Connect lesen kann.
 
 Mehr dazu in der [Datenschutzerklärung](/de/privacy-policy.html).
@@ -95,7 +95,7 @@ Mehr dazu in der [Datenschutzerklärung](/de/privacy-policy.html).
 
 - **Die Buttons fehlen.** Der Server bietet Apple oder Google nicht an, oder die App ist ein selbst gebauter Build. Auf iPhone, iPad und Mac funktioniert die Anmeldung nur in der App aus dem App Store; auf anderen Plattformen nutzen eigene Builds den Browser.
 - **„Für diese E-Mail-Adresse gibt es schon ein Konto …“**: Ältere App-Versionen kennen das Verknüpfen aus der Anmeldung noch nicht. Aktualisiere die App, oder melde dich mit Passwort an und verknüpfe unter **Konto → E-Mail & Sicherheit**.
-- **„Diese Anmeldung ist hier nicht erlaubt.“** Der Rückweg kam nicht im selben Browser an, in dem die Anmeldung begann. Starte sie noch einmal in der App.
+- **„Diese Anmeldung ist hier nicht erlaubt.“** Der Rückweg kam nicht im selben Browser an, in dem die Anmeldung begann. Starte sie noch einmal in der App. Hilft das nicht, ist dein Server bei Connect gerade nicht freigeschaltet; dann hilft die Administration.
 - **„Die Antwort kam von einem anderen Server.“** Die App hat den Server gewechselt, während du bei Apple oder Google warst. Starte die Anmeldung noch einmal.
 - **Das Konto wartet auf Freigabe.** Die Freigabe durch Admin ist an. Eine Administratorin oder ein Administrator gibt das Konto unter **Admin → Benutzer** frei.
 

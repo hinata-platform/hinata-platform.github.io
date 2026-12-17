@@ -94,7 +94,7 @@ Tippe auf **Weiter mit …** (mit dem Namen eures Identitätsanbieters). Du meld
 
 ### Mit Apple oder Google
 
-Hat deine Administration es eingeschaltet, stehen auf dem Anmeldebildschirm **Mit Apple anmelden** und **Mit Google anmelden**. Beim ersten Mal entsteht dein Konto, danach landest du immer darin. Gibt es schon ein Konto mit deiner Adresse, fragt Hinata, ob du es verknüpfen willst. Dann meldest du dich einmal wie gewohnt an, und Hinata verknüpft Apple oder Google danach mit diesem Konto. Mehr dazu: [Anmeldung mit Apple und Google](/de/social-sign-in.html).
+Hat deine Administration es eingeschaltet, stehen auf dem Anmeldebildschirm **Mit Apple anmelden** und **Über Google anmelden**. Beim ersten Mal entsteht dein Konto, danach landest du immer darin. Gibt es schon ein Konto mit deiner Adresse, fragt Hinata, ob du es verknüpfen willst. Dann meldest du dich einmal wie gewohnt an, und Hinata verknüpft Apple oder Google danach mit diesem Konto. Mehr dazu: [Anmeldung mit Apple und Google](/de/social-sign-in.html).
 
 ### Wenn du noch kein Konto hast
 

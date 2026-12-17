@@ -27,7 +27,7 @@ Ein Datenschutzbeauftragter ist gesetzlich nicht vorgeschrieben und nicht bestel
 
 Hinata ist eine Anwendung zur Projekt- und Vorgangsverwaltung, die Organisationen **selbst auf eigener Infrastruktur hosten**. Die App verbindet sich ausschließlich mit der Serverinstanz, deren Adresse Sie oder Ihre Organisation eingeben.
 
-- Der **Herausgeber der App** (§ 1) stellt nur die Anwendungssoftware bereit. Er betreibt keine Serverinstanz, speichert keine Konto- oder Inhaltsdaten und hat keinen Zugriff auf die Daten, die Sie über die App an eine Serverinstanz übermitteln.
+- Der **Herausgeber der App** (§ 1) stellt nur die Anwendungssoftware bereit. Er betreibt keine Serverinstanz, speichert keine Konto- oder Inhaltsdaten und hat keinen Zugriff auf die Daten, die Sie über die App an eine Serverinstanz übermitteln. Ausgenommen ist nur die vorübergehende Weiterleitung über Hinata Connect nach § 5 und § 5a.
 - Der **Betreiber der jeweiligen Serverinstanz** (z. B. Ihre Organisation) ist alleiniger Verantwortlicher im Sinne der DSGVO für die gesamte serverseitige Datenverarbeitung. Das betrifft insbesondere Konten, Inhalte (Projekte, Vorgänge, Kommentare, Anhänge, Zeiterfassung, Wissensdatenbank), Meldungen, Entscheidungen der Moderation, Blockierungen, Zustimmungen zu den Hausregeln, Serverprotokolle, den E-Mail-Versand (der Betreiber richtet dafür seinen eigenen E-Mail- oder SMTP-Anbieter ein) sowie die eingesetzte Infrastruktur für Speicher und Hosting.
 
 Für Auskunft, Löschung und alle weiteren Betroffenenrechte zu den Daten auf einer Instanz wenden Sie sich bitte an den Betreiber Ihrer Instanz. Es gelten dessen Datenschutzhinweise.
@@ -45,7 +45,7 @@ Diese Daten bleiben auf Ihrem Gerät und werden nicht an den Herausgeber der App
 
 ## § 4 Kommunikation mit der von Ihnen gewählten Serverinstanz
 
-Alle Daten, die Sie in der App eingeben (z. B. Zugangsdaten, Inhalte, Kommentare, Dateien, Sprachnachrichten), überträgt die App direkt und transportverschlüsselt (TLS/HTTPS) an die von Ihnen gewählte Serverinstanz. Der Herausgeber der App ist an dieser Übertragung nicht beteiligt und kann sie nicht einsehen. Verantwortlich für die Verarbeitung dieser Daten ist ausschließlich der Betreiber der Instanz (§ 2). Das gilt auch für Meldungen, Blockierungen und Ihre Zustimmung zu den Hausregeln: Sie gehen an den Betreiber und seine Moderation, nicht an den Herausgeber der App.
+Alle Daten, die Sie in der App eingeben (z. B. Zugangsdaten, Inhalte, Kommentare, Dateien, Sprachnachrichten), überträgt die App direkt und transportverschlüsselt (TLS/HTTPS) an die von Ihnen gewählte Serverinstanz. Der Herausgeber der App ist an dieser Übertragung nicht beteiligt und kann sie nicht einsehen, mit Ausnahme der Weiterleitung über Hinata Connect nach § 5 und § 5a. Verantwortlich für die Verarbeitung dieser Daten ist ausschließlich der Betreiber der Instanz (§ 2). Das gilt auch für Meldungen, Blockierungen und Ihre Zustimmung zu den Hausregeln: Sie gehen an den Betreiber und seine Moderation, nicht an den Herausgeber der App.
 
 ## § 5 Push-Benachrichtigungen (Hinata Connect und Firebase Cloud Messaging)
 
@@ -60,13 +60,14 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. a DSGVO (Ihre Einwilligung, die Sie durch
 
 Bietet der Betreiber Ihrer Serverinstanz die Anmeldung mit Apple oder Google an und nutzen Sie sie, läuft die Anmeldung über Hinata Connect, das der Herausgeber der App betreibt. Dabei verarbeitet der Herausgeber:
 
-- die Antwort von Apple bzw. Google auf Ihre Anmeldung: eine Kennung Ihres Kontos bei Apple bzw. Google, Ihre E-Mail-Adresse und ob sie bestätigt ist, bei Apple gegebenenfalls Ihren Namen und ob es sich um eine private Weiterleitungsadresse von Apple handelt, bei Google gegebenenfalls die Domain Ihrer Organisation,
+- die Antwort von Apple bzw. Google auf Ihre Anmeldung: eine Kennung Ihres Kontos bei Apple bzw. Google, Ihre E-Mail-Adresse und ob sie bestätigt ist, Ihren Namen, wenn Apple bzw. Google ihn mitsendet, bei Apple außerdem, ob es sich um eine private Weiterleitungsadresse von Apple handelt, bei Google gegebenenfalls die Domain Ihrer Organisation,
 - bei Apple zusätzlich einen Schlüssel, mit dem die Anmeldung später widerrufen werden kann (Refresh Token),
-- für die Dauer des Anmeldevorgangs ein technisch notwendiges Cookie im Browser, das den Vorgang an Ihren Browser bindet.
+- für die Dauer des Anmeldevorgangs ein technisch notwendiges Cookie im Browser, das den Vorgang an Ihren Browser bindet,
+- die IP-Adresse Ihres Browsers, um Missbrauch abzuwehren (Begrenzung der Aufrufe). Sie steht außerdem kurz in den Protokollen des Servers, die fortlaufend überschrieben werden.
 
 Zweck ist allein, die Antwort von Apple bzw. Google zu prüfen und das geprüfte Ergebnis an die Serverinstanz weiterzugeben, bei der Sie die Anmeldung begonnen haben, sowie die Anmeldung mit Apple zu widerrufen, wenn Sie Ihr Konto löschen oder Apple trennen. Hinata Connect gibt die Kennung nicht im Original weiter, sondern als eine nur für diese Instanz abgeleitete Kennung. Den Schlüssel für den Widerruf gibt Hinata Connect verschlüsselt an die Instanz weiter, die ihn bei Ihrem Konto ablegt; lesen kann ihn nur Hinata Connect.
 
-Hinata Connect speichert keine Personen. Ein Anmeldevorgang wird spätestens nach zehn Minuten gelöscht, das Cookie verfällt nach derselben Zeit. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (die von Ihnen gewählte Anmeldung) und für das Cookie § 25 Abs. 2 Nr. 2 TDDDG (technische Erforderlichkeit). Die Anmeldung mit Apple oder Google ist freiwillig; die Anmeldung mit Passwort bleibt möglich, soweit die Instanz sie anbietet.
+Hinata Connect speichert diese Daten nur vorübergehend. Ein Anmeldevorgang wird spätestens nach zehn Minuten gelöscht, das Cookie verfällt nach derselben Zeit. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (die von Ihnen gewählte Anmeldung) und für das Cookie § 25 Abs. 2 Nr. 2 TDDDG (technische Erforderlichkeit). Die Anmeldung mit Apple oder Google ist freiwillig; die Anmeldung mit Passwort bleibt möglich, soweit die Instanz sie anbietet.
 
 Apple (Apple Distribution International Ltd., Irland) und Google (Google Ireland Limited, Irland) verarbeiten Ihre Daten bei der Anmeldung als eigene Verantwortliche nach ihren eigenen Datenschutzbestimmungen. Was nach der Anmeldung mit Ihrem Konto geschieht, verantwortet der Betreiber der Instanz (§ 2).
 
