@@ -123,7 +123,7 @@ The timesheet here is the same grid as in the basic mode, with more on it:
 - **Your capacity** puts your planned hours, less holidays and absences, next to what you booked. Only you see it.
 - With approvals on, the grid follows your approval period and shows its status above it.
 
-![The timesheet in the time tracking module](/assets/img/shot-timesheet.png)
+![The timesheet in the time tracking module](/assets/img/shot-time-timesheet.png)
 *The timesheet for one month.*
 
 ## Tags
