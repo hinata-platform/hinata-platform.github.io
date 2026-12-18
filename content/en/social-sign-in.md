@@ -2,10 +2,9 @@
 title: Sign in with Apple and Google
 description: Signing in, signing up and linking with Apple and Google in the Hinata app, how administrators switch it on, and which data goes where.
 ---
+# Sign in with Social Sign-In (Apple and Google)
 
-# Sign in with Apple and Google
-
-People sign in to the Hinata app with their Apple Account or their Google account. The first sign-in creates a Hinata account, and every later one leads into that account. It works on iOS, iPadOS, macOS, Android, Windows, Linux and the web.
+User sign in to the Hinata app with their Apple Account or their Google account. The first sign-in creates a Hinata account, and every later one leads into that account. It works on iOS, iPadOS, macOS, Android, Windows, Linux and the web.
 
 - The server offers it only when its administrators switch it on. **It is off by default.**
 - The server needs [hinata Connect](/en/connect-gateway.html) for it: it has to be enrolled there, with its domain verified. The keys for Apple and Google live only at Connect, never on your server and never in the app.
@@ -34,12 +33,12 @@ The first sign-in follows the same approval as sign-up and SSO:
 
 On the sign-in page the buttons sit below the form, after the **or** divider: Apple first, then Google, then your server's SSO providers.
 
-| Platform | Apple | Google |
-|---|---|---|
-| iPhone, iPad, Mac | system sheet | Google's sheet |
-| Android | browser | Android's account picker |
-| Windows, Linux | browser | browser |
-| Web | same tab | same tab |
+| Platform          | Apple        | Google                   |
+| ----------------- | ------------ | ------------------------ |
+| iPhone, iPad, Mac | system sheet | Google's sheet           |
+| Android           | browser      | Android's account picker |
+| Windows, Linux    | browser      | browser                  |
+| Web               | same tab     | same tab                 |
 
 In the browser, Connect first shows a short page naming your server, such as "You are signing in to hinata.example.org". Only **Continue** goes on to Apple or Google. Afterwards you return to the app, signed in.
 

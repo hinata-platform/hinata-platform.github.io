@@ -2,10 +2,9 @@
 title: Anmeldung mit Apple und Google
 description: Anmeldung, Registrierung und Verknüpfen mit Apple und Google in der Hinata-App, wie Administratoren sie einschalten und was dabei mit welchen Daten geschieht.
 ---
+# Anmeldung über Social Sign-In (Apple, Google)
 
-# Anmeldung mit Apple und Google
-
-Menschen melden sich in der Hinata-App mit ihrem Apple-Account oder ihrem Google-Konto an. Beim ersten Mal entsteht ein Hinata-Konto, danach führt die Anmeldung in dieses Konto. Das funktioniert auf iOS, iPadOS, macOS, Android, Windows, Linux und im Web.
+User melden sich in der Hinata-App mit ihrem Apple-Account oder ihrem Google-Konto an. Beim ersten Mal entsteht ein Hinata-Konto, danach führt die Anmeldung in dieses Konto. Das funktioniert auf iOS, iPadOS, macOS, Android, Windows, Linux und im Web.
 
 - Der Server bietet es nur an, wenn die Administration es einschaltet. **Ab Werk ist es aus.**
 - Der Server braucht dafür [hinata Connect](/de/connect-gateway.html): Er muss dort eingeschrieben und seine Domain bestätigt sein. Die Schlüssel für Apple und Google liegen nur bei Connect, nie auf deinem Server und nie in der App.
@@ -34,12 +33,12 @@ Für die erste Anmeldung gilt dieselbe Freigabe wie für Registrierung und SSO:
 
 Auf der Anmeldeseite stehen die Buttons unter dem Formular, nach dem Trenner **oder**: zuerst Apple, dann Google, dann die SSO-Anbieter deines Servers.
 
-| Plattform | Apple | Google |
-|---|---|---|
-| iPhone, iPad, Mac | Fenster des Systems | Fenster von Google |
-| Android | Browser | Kontoauswahl von Android |
-| Windows, Linux | Browser | Browser |
-| Web | gleicher Tab | gleicher Tab |
+| Plattform         | Apple               | Google                   |
+| ----------------- | ------------------- | ------------------------ |
+| iPhone, iPad, Mac | Fenster des Systems | Fenster von Google       |
+| Android           | Browser             | Kontoauswahl von Android |
+| Windows, Linux    | Browser             | Browser                  |
+| Web               | gleicher Tab        | gleicher Tab             |
 
 Im Browser zeigt Connect zuerst eine kurze Seite mit der Adresse deines Servers, etwa „Du meldest dich bei hinata.example.org an“. Erst mit **Weiter** geht es zu Apple oder Google. Danach kehrst du in die App zurück und bist angemeldet.
 
