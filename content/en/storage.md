@@ -12,7 +12,7 @@ Attachments and avatars live in **object storage**, not in MongoDB. `HINATA_STOR
 
 ## SeaweedFS in the default stack
 
-The production `docker-compose.yml` runs [SeaweedFS](https://github.com/seaweedfs/seaweedfs) (Apache-2.0, pinned to `4.48`) next to the server. Earlier versions bundled MinIO. MinIO no longer publishes community container images, so the stack moved to SeaweedFS. Hinata itself is not tied to either: it speaks plain S3, and every other S3 provider and Azure keep working (see [Using an external provider](#using-an-external-provider)). If you still run the bundled MinIO, see [Moving from MinIO to SeaweedFS](#moving-from-minio-to-seaweedfs).
+The production `docker-compose.yml` runs [SeaweedFS](https://github.com/seaweedfs/seaweedfs) (Apache-2.0, pinned to `4.58`) next to the server. Earlier versions bundled MinIO. MinIO no longer publishes community container images, so the stack moved to SeaweedFS. Hinata itself is not tied to either: it speaks plain S3, and every other S3 provider and Azure keep working (see [Using an external provider](#using-an-external-provider)). If you still run the bundled MinIO, see [Moving from MinIO to SeaweedFS](#moving-from-minio-to-seaweedfs).
 
 Both storage services are attached to the compose **`local-storage` profile**, which is on by default (`COMPOSE_PROFILES=local-storage` in `.env.example`):
 
@@ -21,7 +21,7 @@ Both storage services are attached to the compose **`local-storage` profile**, w
 
 ```yaml
 seaweedfs:
-  image: chrislusf/seaweedfs:4.48
+  image: chrislusf/seaweedfs:4.58
   profiles: [local-storage]
   entrypoint: ["/bin/sh", "/opt/hinata/entrypoint.sh"]
   environment:
