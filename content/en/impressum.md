@@ -8,16 +8,13 @@ description: Provider of the Hinata apps, of Hinata Connect and of this website.
 ## Information under § 5 DDG and § 18(1) MStV
 
 Rebar Ahmad\
-Weberstr. 58\
-47798 Krefeld\
 Germany
 
-Email: mail@ahmadre.com\
-Phone: +49 152 56407050
+Email: hinata@ahmadre.com
 
 ## Point of contact under Art. 11 and 12 DSA
 
-For authorities and for everybody who uses the app or Hinata Connect: mail@ahmadre.com. We answer in German and in English.
+For authorities and for everybody who uses the app or Hinata Connect: hinata@ahmadre.com. We answer in German and in English.
 
 ## What this imprint covers
 

@@ -52,7 +52,7 @@ Hinata Connect relays notifications and links for every instance connected to it
 
 ## Points of contact
 
-Hinata Connect is run by the provider of the app. For authorities and for everybody who uses it, the point of contact under Art. 11 and 12 DSA is mail@ahmadre.com, in German or English, see [Imprint](/en/impressum.html). For content on an instance, contact its operator.
+Hinata Connect is run by the provider of the app. For authorities and for everybody who uses it, the point of contact under Art. 11 and 12 DSA is hinata@ahmadre.com, in German or English, see [Imprint](/en/impressum.html). For content on an instance, contact its operator.
 
 ## Next steps
 

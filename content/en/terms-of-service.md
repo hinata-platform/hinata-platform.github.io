@@ -18,10 +18,8 @@ These Terms of Service govern the use of the Hinata application ("App"). By inst
 The provider of the App is:
 
 Rebar Ahmad\
-Weberstr. 58\
-47798 Krefeld\
 Germany\
-E-mail: mail@ahmadre.com
+E-mail: hinata@ahmadre.com
 
 These terms apply to the provision of the App via the app stores or as a web application. They do not apply to server instances operated by third parties or to the services provided there.
 
@@ -71,7 +69,7 @@ Every server instance has its own moderation, run by its operator. In the App yo
 
 You can block other people in the App. Blocking only affects you: what they set off no longer reaches you and their comments are folded away. The person is not told.
 
-The provider of the App does not moderate any instance and does not see reports or blocks. For questions about the App, contact the provider at mail@ahmadre.com. For content on an instance, contact its operator; the App names the contact under Settings › Help and contact.
+The provider of the App does not moderate any instance and does not see reports or blocks. For questions about the App, contact the provider at hinata@ahmadre.com. For content on an instance, contact its operator; the App names the contact under Settings › Help and contact.
 
 ## 9. Availability and push delivery
 
@@ -109,4 +107,4 @@ Should individual provisions of these terms be or become invalid, the validity o
 
 ## 17. Contact
 
-For questions about these terms, contact us at mail@ahmadre.com.
+For questions about these terms, contact us at hinata@ahmadre.com.

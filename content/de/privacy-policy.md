@@ -5,21 +5,19 @@ description: Datenschutzerklärung der App Hinata nach Art. 13 und 14 DSGVO mit 
 
 # Datenschutzerklärung
 
-*Stand: 17. Dezember 2026*
+*Stand: 21. Dezember 2026*
 
 Nach Art. 13 und 14 der Datenschutz-Grundverordnung (DSGVO) informieren wir Sie hier über die Datenverarbeitung bei der Nutzung der Anwendung Hinata („App“).
 
-**Wichtiger Hinweis zum Geltungsbereich:** Diese Datenschutzerklärung gilt ausschließlich für die App selbst und dafür, wie die App mit einem von Ihnen gewählten Server kommuniziert. Hinata ist ein Client für selbst gehostete Serverinstanzen. Der Herausgeber der App betreibt **keine** eigene Serverinstanz und hat **keinen Zugriff** auf die Server, mit denen Sie die App verbinden. Für die gesamte serverseitige Datenverarbeitung ist allein der jeweilige Betreiber der Serverinstanz verantwortlich (siehe § 2).
+**Wichtiger Hinweis zum Geltungsbereich:** Diese Datenschutzerklärung gilt ausschließlich für die App selbst und dafür, wie die App mit einem von Ihnen gewählten Server kommuniziert. Hinata ist ein Client für selbst gehostete Serverinstanzen. Der Herausgeber der App betreibt außer der Testinstanz hinata Cloud **keine** Serverinstanz und hat **keinen Zugriff** auf die Server, mit denen Sie die App verbinden. Für hinata Cloud gilt zusätzlich die [Datenschutzerklärung hinata Cloud](/de/cloud-privacy/). Für die gesamte serverseitige Datenverarbeitung ist allein der jeweilige Betreiber der Serverinstanz verantwortlich (siehe § 2).
 
 ## § 1 Verantwortlicher für die App
 
 Verantwortlicher im Sinne des Art. 4 Nr. 7 DSGVO für die Bereitstellung der App (Vertrieb über die App Stores oder als Webanwendung) und für die in dieser Erklärung beschriebene Verarbeitung ist:
 
 Rebar Ahmad\
-Weberstr. 58\
-47798 Krefeld\
 Deutschland\
-E-Mail: mail@ahmadre.com
+E-Mail: hinata@ahmadre.com
 
 Ein Datenschutzbeauftragter ist gesetzlich nicht vorgeschrieben und nicht bestellt.
 
@@ -27,7 +25,7 @@ Ein Datenschutzbeauftragter ist gesetzlich nicht vorgeschrieben und nicht bestel
 
 Hinata ist eine Anwendung zur Projekt- und Vorgangsverwaltung, die Organisationen **selbst auf eigener Infrastruktur hosten**. Die App verbindet sich ausschließlich mit der Serverinstanz, deren Adresse Sie oder Ihre Organisation eingeben.
 
-- Der **Herausgeber der App** (§ 1) stellt nur die Anwendungssoftware bereit. Er betreibt keine Serverinstanz, speichert keine Konto- oder Inhaltsdaten und hat keinen Zugriff auf die Daten, die Sie über die App an eine Serverinstanz übermitteln. Ausgenommen ist nur die vorübergehende Weiterleitung über Hinata Connect nach § 5 und § 5a.
+- Der **Herausgeber der App** (§ 1) stellt nur die Anwendungssoftware bereit. Er betreibt keine Serverinstanz, speichert keine Konto- oder Inhaltsdaten und hat keinen Zugriff auf die Daten, die Sie über die App an eine Serverinstanz übermitteln. Ausgenommen sind die vorübergehende Weiterleitung über Hinata Connect nach § 5 und § 5a und die Testinstanz hinata Cloud, die er selbst als Betreiber verantwortet (siehe [Datenschutzerklärung hinata Cloud](/de/cloud-privacy/)).
 - Der **Betreiber der jeweiligen Serverinstanz** (z. B. Ihre Organisation) ist alleiniger Verantwortlicher im Sinne der DSGVO für die gesamte serverseitige Datenverarbeitung. Das betrifft insbesondere Konten, Inhalte (Projekte, Vorgänge, Kommentare, Anhänge, Zeiterfassung, Wissensdatenbank), Meldungen, Entscheidungen der Moderation, Blockierungen, Zustimmungen zu den Hausregeln, Serverprotokolle, den E-Mail-Versand (der Betreiber richtet dafür seinen eigenen E-Mail- oder SMTP-Anbieter ein) sowie die eingesetzte Infrastruktur für Speicher und Hosting.
 
 Für Auskunft, Löschung und alle weiteren Betroffenenrechte zu den Daten auf einer Instanz wenden Sie sich bitte an den Betreiber Ihrer Instanz. Es gelten dessen Datenschutzhinweise.
@@ -110,4 +108,4 @@ Der Betreiber Ihrer Serverinstanz kann diese Erklärung durch eigene Datenschutz
 
 ## § 13 Kontakt
 
-Bei Fragen zum Datenschutz in Bezug auf die App erreichen Sie uns unter mail@ahmadre.com.
+Bei Fragen zum Datenschutz in Bezug auf die App erreichen Sie uns unter hinata@ahmadre.com.

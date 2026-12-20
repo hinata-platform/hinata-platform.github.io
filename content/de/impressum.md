@@ -8,16 +8,13 @@ description: Anbieter der Hinata-Apps, von Hinata Connect und dieser Website.
 ## Angaben nach § 5 DDG und § 18 Abs. 1 MStV
 
 Rebar Ahmad\
-Weberstr. 58\
-47798 Krefeld\
 Deutschland
 
-E-Mail: mail@ahmadre.com\
-Telefon: +49 152 56407050
+E-Mail: hinata@ahmadre.com
 
 ## Kontaktstelle nach Art. 11 und 12 DSA
 
-Für Behörden und für alle, die die App oder Hinata Connect nutzen: mail@ahmadre.com. Wir antworten auf Deutsch und auf Englisch.
+Für Behörden und für alle, die die App oder Hinata Connect nutzen: hinata@ahmadre.com. Wir antworten auf Deutsch und auf Englisch.
 
 ## Wofür dieses Impressum gilt
 

@@ -5,21 +5,19 @@ description: Privacy policy for the Hinata app under GDPR Art. 13 and 14, coveri
 
 # Privacy Policy
 
-*Last updated: 17 December 2026*
+*Last updated: 21 December 2026*
 
 In accordance with Art. 13 and 14 of the General Data Protection Regulation (GDPR), this policy informs you about the data processing connected with the use of the Hinata application ("App"). The German version of this policy is authoritative.
 
-**Important note on scope:** This Privacy Policy applies solely to the App itself and to the way the App communicates with a server you choose. Hinata is a client application for self-hosted server instances. The publisher of the App does **not** operate any server instance and has **no access** to the servers you connect the App to. The respective operator of each server instance is solely responsible for all server-side data processing (see Section 2).
+**Important note on scope:** This Privacy Policy applies solely to the App itself and to the way the App communicates with a server you choose. Hinata is a client application for self-hosted server instances. Apart from the test instance hinata Cloud, the publisher of the App does **not** operate any server instance and has **no access** to the servers you connect the App to. For hinata Cloud, the [hinata Cloud privacy policy](/en/cloud-privacy/) applies in addition. The respective operator of each server instance is solely responsible for all server-side data processing (see Section 2).
 
 ## 1. Controller for the App
 
 The controller within the meaning of Art. 4(7) GDPR for the provision of the App (distribution via the app stores or as a web application) and for the processing described in this policy is:
 
 Rebar Ahmad\
-Weberstr. 58\
-47798 Krefeld\
 Germany\
-E-mail: mail@ahmadre.com
+E-mail: hinata@ahmadre.com
 
 No data protection officer is legally required or appointed.
 
@@ -27,7 +25,7 @@ No data protection officer is legally required or appointed.
 
 Hinata is a project and issue management application that organizations **self-host on their own infrastructure**. The App connects exclusively to the server instance whose address you or your organization enter.
 
-- The **App publisher** (Section 1) only provides the application software. He does not operate any server instance, does not store any account or content data, and has no access to the data you transmit to a server instance through the App. The only exception is the transient forwarding through Hinata Connect described in Sections 5 and 5a.
+- The **App publisher** (Section 1) only provides the application software. He does not operate any server instance, does not store any account or content data, and has no access to the data you transmit to a server instance through the App. The exceptions are the transient forwarding through Hinata Connect described in Sections 5 and 5a, and the test instance hinata Cloud, which he runs as its operator (see the [hinata Cloud privacy policy](/en/cloud-privacy/)).
 - The **operator of the respective server instance** (e.g. your organization) is the sole controller within the meaning of the GDPR for all server-side data processing. This covers in particular accounts, content (projects, issues, comments, attachments, time tracking, knowledge base), reports, moderation decisions, blocks, agreements to the house rules, server logs, e-mail delivery (the operator configures its own e-mail or SMTP provider) and the storage and hosting infrastructure used.
 
 For access, erasure and all other data subject rights concerning data stored on an instance, please contact the operator of your instance. Its privacy notice applies.
@@ -110,4 +108,4 @@ The operator of your server instance may supplement or replace this policy with 
 
 ## 13. Contact
 
-For questions about data protection relating to the App, contact us at mail@ahmadre.com.
+For questions about data protection relating to the App, contact us at hinata@ahmadre.com.
