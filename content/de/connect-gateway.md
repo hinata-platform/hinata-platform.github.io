@@ -52,7 +52,7 @@ Hinata Connect leitet für jede verbundene Instanz Benachrichtigungen und Links 
 
 ## Kontaktstellen
 
-Hinata Connect betreibt der Anbieter der App. Für Behörden und für alle, die es nutzen, ist die Kontaktstelle nach Art. 11 und 12 DSA mail@ahmadre.com, auf Deutsch oder Englisch, siehe [Impressum](/de/impressum.html). Zu Inhalten auf einer Instanz wende dich an ihren Betreiber.
+Hinata Connect betreibt der Anbieter der App. Für Behörden und für alle, die es nutzen, ist die Kontaktstelle nach Art. 11 und 12 DSA hinata@ahmadre.com, auf Deutsch oder Englisch, siehe [Impressum](/de/impressum.html). Zu Inhalten auf einer Instanz wende dich an ihren Betreiber.
 
 ## Nächste Schritte
 

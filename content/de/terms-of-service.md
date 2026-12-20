@@ -18,10 +18,8 @@ Diese Nutzungsbedingungen regeln die Nutzung der Anwendung Hinata („App“). M
 Anbieter der App ist:
 
 Rebar Ahmad\
-Weberstr. 58\
-47798 Krefeld\
 Deutschland\
-E-Mail: mail@ahmadre.com
+E-Mail: hinata@ahmadre.com
 
 Diese Bedingungen gelten für die Bereitstellung der App über die App Stores oder als Webanwendung. Sie gelten nicht für Serverinstanzen, die Dritte betreiben, und nicht für die dort erbrachten Dienste.
 
@@ -71,7 +69,7 @@ Jede Serverinstanz hat eine eigene Moderation, die ihr Betreiber verantwortet. I
 
 Andere Personen können Sie in der App blockieren. Das wirkt nur für Sie: Was diese Person auslöst, erreicht Sie nicht mehr, und ihre Kommentare erscheinen eingeklappt. Die Person erfährt davon nichts.
 
-Der Anbieter der App moderiert keine Instanz und sieht weder Meldungen noch Blockierungen. Bei Fragen zur App erreichen Sie den Anbieter unter mail@ahmadre.com. Bei Inhalten auf einer Instanz wenden Sie sich an deren Betreiber; die App nennt den Kontakt unter Einstellungen › Hilfe und Kontakt.
+Der Anbieter der App moderiert keine Instanz und sieht weder Meldungen noch Blockierungen. Bei Fragen zur App erreichen Sie den Anbieter unter hinata@ahmadre.com. Bei Inhalten auf einer Instanz wenden Sie sich an deren Betreiber; die App nennt den Kontakt unter Einstellungen › Hilfe und Kontakt.
 
 ## § 9 Verfügbarkeit und Push-Benachrichtigungen
 
@@ -109,4 +107,4 @@ Sollten einzelne Bestimmungen dieser Nutzungsbedingungen unwirksam sein oder wer
 
 ## § 17 Kontakt
 
-Bei Fragen zu diesen Nutzungsbedingungen erreichen Sie uns unter mail@ahmadre.com.
+Bei Fragen zu diesen Nutzungsbedingungen erreichen Sie uns unter hinata@ahmadre.com.
