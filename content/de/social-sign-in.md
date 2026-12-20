@@ -53,7 +53,7 @@ Apple sendet den Namen nur bei der allerersten Anmeldung. Fehlt er, nimmt Hinata
 
 ### Wenn du deine Adresse bei Apple verbirgst
 
-Apple bietet an, die eigene Adresse zu verbergen. Das Konto bekommt dann eine Weiterleitungsadresse wie `abc123@privaterelay.appleid.com`. Apple leitet Mails dorthin an dein Postfach weiter, aber nur von Absendern, die bei Apple registriert sind. Kann dein Server dorthin nicht zustellen, bekommst du Benachrichtigungen in der App und per Push, aber keine Mails. Unter **Konto → E-Mail & Sicherheit** kannst du eine andere Adresse eintragen. Der Wechsel fragt dein Passwort oder den Code aus deiner Authenticator-App. Hat dein Konto beides nicht, kommt auch die Mail zum Festlegen eines Passworts nicht an. Richte dann unter **Konto → E-Mail & Sicherheit** die Zwei-Faktor-Authentifizierung ein, melde dich ab und mit Apple wieder an. Danach bestätigst du den Wechsel mit dem Code.
+Apple bietet an, die eigene Adresse zu verbergen. Das Konto bekommt dann eine Weiterleitungsadresse wie `abc123@privaterelay.appleid.com`. Apple leitet Mails dorthin an dein Postfach weiter, aber nur von Absendern, die bei Apple registriert sind. Kann dein Server dorthin nicht zustellen, bekommst du Benachrichtigungen in der App und per Push, aber keine Mails. Unter **Konto → E-Mail & Sicherheit** kannst du eine andere Adresse eintragen. Der Wechsel fragt dein Passwort oder den Code aus deiner Authenticator-App. Hat dein Konto beides nicht, meldest du dich zur Bestätigung noch einmal mit Apple an: Tippe im Dialog auf **Mit Apple fortfahren**. Danach geht der Bestätigungslink an die neue Adresse.
 
 ### Wenn es schon ein Konto mit deiner Adresse gibt
 
