@@ -79,7 +79,7 @@ Reports, blocks and moderation decisions are handled by the controller as the op
 
 ## 8. Email
 
-hinata Cloud sends the emails that come with using it, such as confirming your address, resetting your password, approving your account and, depending on your settings, notifications and digests. For sending we use a mailbox at IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Germany, as a processor under Art. 28 GDPR. IONOS processes your email address and the content of the message.
+hinata Cloud sends the emails that come with using it, such as confirming your address, resetting your password, approving your account and, depending on your settings, notifications and digests. For sending we use a mailbox at IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Germany, as a processor under Art. 28 GDPR. IONOS processes your email address and the content of the message. Under its contract terms, IONOS may anonymise this data and use the anonymised data to improve its products. Anonymised data can no longer be linked to a person.
 
 If you reply to a notification by email or send an email to a project address a project has set up, hinata Cloud turns it into a comment or issue. Your sender address, your name and the content of the email are processed. Images embedded in such an email that come from other servers are fetched by hinata Cloud itself, so your IP address does not go to those servers when you read it.
 

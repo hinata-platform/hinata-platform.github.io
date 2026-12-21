@@ -79,7 +79,7 @@ Meldungen, Blockierungen und Entscheidungen der Moderation bearbeitet der Verant
 
 ## § 8 E-Mails
 
-hinata Cloud verschickt E-Mails, die zur Nutzung gehören, etwa zur Bestätigung Ihrer Adresse, zum Zurücksetzen des Passworts, zur Freigabe Ihres Kontos und, je nach Ihren Einstellungen, Benachrichtigungen und Zusammenfassungen. Für den Versand nutzen wir ein Postfach bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, als Auftragsverarbeiter nach Art. 28 DSGVO. IONOS verarbeitet dabei Ihre E-Mail-Adresse und den Inhalt der Nachricht.
+hinata Cloud verschickt E-Mails, die zur Nutzung gehören, etwa zur Bestätigung Ihrer Adresse, zum Zurücksetzen des Passworts, zur Freigabe Ihres Kontos und, je nach Ihren Einstellungen, Benachrichtigungen und Zusammenfassungen. Für den Versand nutzen wir ein Postfach bei der IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, als Auftragsverarbeiter nach Art. 28 DSGVO. IONOS verarbeitet dabei Ihre E-Mail-Adresse und den Inhalt der Nachricht. Nach seinen Vertragsbedingungen darf IONOS diese Daten anonymisieren und die anonymisierten Daten zur Verbesserung seiner Produkte nutzen. Anonymisierte Daten lassen sich keiner Person mehr zuordnen.
 
 Antworten Sie auf eine Benachrichtigung per E-Mail oder schicken Sie eine E-Mail an eine Projektadresse, die ein Projekt eingerichtet hat, legt hinata Cloud daraus einen Kommentar oder Vorgang an. Dabei werden Ihre Absenderadresse, Ihr Name und der Inhalt der E-Mail verarbeitet. Bilder, die in eine solche E-Mail eingebettet sind und von fremden Servern stammen, ruft hinata Cloud selbst ab, damit Ihre IP-Adresse beim Lesen nicht an diese Server geht.
 
