@@ -133,19 +133,47 @@ Der Callback ist **öffentlich**, weil der Anbieter den Browser ohne Bearer-Toke
 dorthin leitet. Seine Sicherheit hängt deshalb allein am nicht erratbaren `state`. Er
 zeigt eine kleine HTML-Seite: Der Tab kann geschlossen werden, weiter geht es in Hinata.
 
-### Selbst betriebene Server (Enterprise / Data Center)
+### Selbst betriebene Server (GitLab, GitHub Enterprise)
 
-Selbst gehostetes **GitHub Enterprise**, **GitLab** (self-managed) und **Bitbucket
-Data Center** brauchen keinen OAuth-Flow. Verbinde sie mit Repo-URL und **Personal
-Access Token**:
+Selbst gehostetes **GitLab** (self-managed) und **GitHub Enterprise Server** brauchen
+keinen OAuth-Flow. Du verbindest sie mit Repo-URLs und einem **Personal Access Token**.
+Der Server muss dafür aber **freigegeben** sein: Hinata ruft nur Git-Server auf, die
+der Betreiber in `HINATA_GIT_SELF_HOSTED_HOSTS` eingetragen hat. Jeder Eintrag nennt
+den Anbieter und den Host:
+
+```bash
+HINATA_GIT_SELF_HOSTED_HOSTS=gitlab=git.example.com,github=ghe.example.com:8443
+```
+
+| Eintrag | Bedeutung |
+| --- | --- |
+| `gitlab=git.example.com` | GitLab auf genau diesem Host (Port 443) |
+| `github=ghe.example.com:8443` | GitHub Enterprise Server auf diesem Host und Port |
+| `gitlab=*.example.com` | GitLab auf jeder Subdomain von `example.com`, nicht auf `example.com` selbst |
+
+Hinata spricht den Server immer über HTTPS an, GitLab unter `/api/v4`, GitHub
+Enterprise unter `/api/v3`. github.com, gitlab.com und bitbucket.org brauchen
+keinen Eintrag. Ein fehlerhafter Eintrag verhindert den Start und nennt die
+Variable in der Meldung. Selbst gehostetes Bitbucket Data Center wird nicht
+unterstützt.
 
 ```text
 POST /api/v1/projects/{id}/git/connect-token
-{ "repoUrl": "https://git.example.com/team/app.git", "token": "<personal-access-token>" }
+{ "repoUrls": ["https://git.example.com/team/app.git", "https://git.example.com/team/web"],
+  "token": "<personal-access-token>" }
 ```
 
-Der Token wird wie ein OAuth-Token mit AES-GCM verschlüsselt gespeichert.
-Webhook-Registrierung und Verknüpfungsregeln sind dieselben.
+Alle URLs eines Aufrufs müssen auf demselben Host liegen. Bei GitLab gehört der ganze
+Gruppenpfad zum Besitzer (`gruppe/untergruppe/app`). Ist der Host nicht freigegeben,
+lehnt der Server die Verbindung ab und nennt den Host in der Meldung.
+
+Der Token wird wie ein OAuth-Token verschlüsselt gespeichert. Webhooks, Commit-Statistiken
+und Merges laufen über die API des freigegebenen Servers; die Verknüpfungsregeln sind
+dieselben. Nimmt der Betreiber einen Host wieder von der Liste, ruft Hinata ihn ab dem
+nächsten Neustart nicht mehr auf.
+
+Damit Webhooks ankommen, muss der Git-Server die öffentliche API-Basis von Hinata
+erreichen (siehe `HINATA_GIT_WEBHOOK_BASE_URL`).
 
 ## Webhooks
 
