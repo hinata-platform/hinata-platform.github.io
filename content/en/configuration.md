@@ -198,7 +198,7 @@ overrides env. See [Git integration](/en/git-integration.html).
 | `HINATA_GIT_BITBUCKET_CLIENT_ID` | Bitbucket OAuth consumer key | *(empty)* | If Bitbucket |
 | `HINATA_GIT_BITBUCKET_CLIENT_SECRET` | Bitbucket OAuth consumer secret | *(empty)* | If Bitbucket |
 | `HINATA_GIT_WEBHOOK_BASE_URL` | Public API base for the OAuth callback and webhook registration. Falls back to `HINATA_BASE_URL` + `/api/v1` | `https://api.track.example.com/api/v1` | No |
-| `HINATA_GIT_SELF_HOSTED_HOSTS` | Self-managed Git servers people may connect with a token, comma separated as `provider=host[:port]` with `gitlab` or `github`, or `provider=*.domain` for all subdomains. Empty approves none. See [Git integration](/en/git-integration.html) | `gitlab=git.example.com,github=ghe.example.com:8443` | No |
+| `HINATA_GIT_SELF_HOSTED_HOSTS` | Self-managed Git servers people may connect with a token, comma separated as `provider=host[:port]` with `gitlab` or `github`, or `provider=*.domain` for the direct subdomains. Empty approves none. See [Git integration](/en/git-integration.html) | `gitlab=git.example.com,github=ghe.example.com:8443` | No |
 
 ## Calendars, holidays and working hours
 

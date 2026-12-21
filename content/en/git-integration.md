@@ -146,11 +146,12 @@ HINATA_GIT_SELF_HOSTED_HOSTS=gitlab=git.example.com,github=ghe.example.com:8443
 | --- | --- |
 | `gitlab=git.example.com` | GitLab on exactly this host (port 443) |
 | `github=ghe.example.com:8443` | GitHub Enterprise Server on this host and port |
-| `gitlab=*.example.com` | GitLab on any subdomain of `example.com`, not on `example.com` itself |
+| `gitlab=*.example.com` | GitLab on any direct subdomain of `example.com` (`git.example.com`, not `a.b.example.com` and not `example.com` itself), on port 443 only |
 
 Hinata always talks to the server over HTTPS, GitLab at `/api/v4`, GitHub Enterprise
-at `/api/v3`. github.com, gitlab.com and bitbucket.org need no entry. A malformed entry
-stops the server from starting, and the message names the variable. Self-managed
+at `/api/v3`. github.com, gitlab.com and bitbucket.org need no entry. An exact entry wins
+over a wildcard. A malformed entry, or a host listed for two providers, stops the server
+from starting, and the message names the variable. Self-managed
 Bitbucket Data Center is not supported.
 
 ```text
@@ -160,12 +161,14 @@ POST /api/v1/projects/{id}/git/connect-token
 ```
 
 All URLs of one call must be on the same host. On GitLab the whole group path is the
-owner (`group/subgroup/app`). If the host is not approved, the server refuses the
+owner (`group/subgroup/app`); a page below the repo (`/-/tree/main`) is ignored. On GitHub the URL is
+exactly owner and repo. If the host is not approved, the server refuses the
 connection and names the host in the message.
 
 The token is stored encrypted like an OAuth token. Webhooks, commit stats and merges go
 through the approved server's API; the linking rules are the same. When the operator
-takes a host off the list, Hinata stops calling it from the next restart on.
+takes a host off the list, Hinata stops calling it and stops accepting its webhooks from the
+next restart on.
 
 For webhooks to arrive, the Git server must be able to reach Hinata's public API base
 (see `HINATA_GIT_WEBHOOK_BASE_URL`).

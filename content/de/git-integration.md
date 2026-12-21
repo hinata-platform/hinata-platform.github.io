@@ -149,11 +149,12 @@ HINATA_GIT_SELF_HOSTED_HOSTS=gitlab=git.example.com,github=ghe.example.com:8443
 | --- | --- |
 | `gitlab=git.example.com` | GitLab auf genau diesem Host (Port 443) |
 | `github=ghe.example.com:8443` | GitHub Enterprise Server auf diesem Host und Port |
-| `gitlab=*.example.com` | GitLab auf jeder Subdomain von `example.com`, nicht auf `example.com` selbst |
+| `gitlab=*.example.com` | GitLab auf jeder direkten Subdomain von `example.com` (`git.example.com`, nicht `a.b.example.com` und nicht `example.com` selbst), nur auf Port 443 |
 
 Hinata spricht den Server immer über HTTPS an, GitLab unter `/api/v4`, GitHub
 Enterprise unter `/api/v3`. github.com, gitlab.com und bitbucket.org brauchen
-keinen Eintrag. Ein fehlerhafter Eintrag verhindert den Start und nennt die
+keinen Eintrag. Ein genauer Eintrag gilt vor einer Wildcard. Ein fehlerhafter Eintrag oder
+ein Host, der für zwei Anbieter eingetragen ist, verhindert den Start und nennt die
 Variable in der Meldung. Selbst gehostetes Bitbucket Data Center wird nicht
 unterstützt.
 
@@ -164,13 +165,14 @@ POST /api/v1/projects/{id}/git/connect-token
 ```
 
 Alle URLs eines Aufrufs müssen auf demselben Host liegen. Bei GitLab gehört der ganze
-Gruppenpfad zum Besitzer (`gruppe/untergruppe/app`). Ist der Host nicht freigegeben,
+Gruppenpfad zum Besitzer (`gruppe/untergruppe/app`); eine Seite unterhalb des Repos (`/-/tree/main`)
+wird ignoriert. Bei GitHub besteht die URL aus genau Besitzer und Repo. Ist der Host nicht freigegeben,
 lehnt der Server die Verbindung ab und nennt den Host in der Meldung.
 
 Der Token wird wie ein OAuth-Token verschlüsselt gespeichert. Webhooks, Commit-Statistiken
 und Merges laufen über die API des freigegebenen Servers; die Verknüpfungsregeln sind
 dieselben. Nimmt der Betreiber einen Host wieder von der Liste, ruft Hinata ihn ab dem
-nächsten Neustart nicht mehr auf.
+nächsten Neustart nicht mehr auf und nimmt keine Webhooks mehr von ihm an.
 
 Damit Webhooks ankommen, muss der Git-Server die öffentliche API-Basis von Hinata
 erreichen (siehe `HINATA_GIT_WEBHOOK_BASE_URL`).
