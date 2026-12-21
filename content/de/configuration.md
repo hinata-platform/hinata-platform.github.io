@@ -202,6 +202,7 @@ setzen. Diese Werte überschreiben die Umgebung. Siehe
 | `HINATA_GIT_BITBUCKET_CLIENT_ID` | Consumer Key für Bitbucket OAuth | *(leer)* | Wenn Bitbucket |
 | `HINATA_GIT_BITBUCKET_CLIENT_SECRET` | Consumer Secret für Bitbucket OAuth | *(leer)* | Wenn Bitbucket |
 | `HINATA_GIT_WEBHOOK_BASE_URL` | Öffentliche Basis der API für OAuth-Callback und Webhook-Registrierung. Fällt auf `HINATA_BASE_URL` + `/api/v1` zurück | `https://api.track.example.com/api/v1` | Nein |
+| `HINATA_GIT_SELF_HOSTED_HOSTS` | Selbst betriebene Git-Server, die Personen per Token verbinden dürfen, kommagetrennt als `anbieter=host[:port]` mit `gitlab` oder `github`, oder `anbieter=*.domain` für die direkten Subdomains. Leer gibt keinen frei. Siehe [Git-Integration](/de/git-integration.html) | `gitlab=git.example.com,github=ghe.example.com:8443` | Nein |
 
 ## Kalender, Feiertage und Arbeitszeiten
 

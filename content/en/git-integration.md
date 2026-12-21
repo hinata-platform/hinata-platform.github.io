@@ -131,18 +131,47 @@ The callback is **public** because the provider redirects the browser there with
 bearer token. Its security rests entirely on the unguessable `state`. It returns a small
 HTML page telling the user to close the tab and return to Hinata.
 
-### Self-managed servers (Enterprise / Data Center)
+### Self-managed servers (GitLab, GitHub Enterprise)
 
-Self-hosted **GitHub Enterprise**, **GitLab** (self-managed) and **Bitbucket Data
-Center** skip OAuth. Connect them with a repo URL and a **personal access token**:
+Self-managed **GitLab** and **GitHub Enterprise Server** skip OAuth. You connect them
+with repo URLs and a **personal access token**. The server has to be **approved** first:
+Hinata only calls Git servers the operator listed in `HINATA_GIT_SELF_HOSTED_HOSTS`.
+Each entry names the provider and the host:
+
+```bash
+HINATA_GIT_SELF_HOSTED_HOSTS=gitlab=git.example.com,github=ghe.example.com:8443
+```
+
+| Entry | Meaning |
+| --- | --- |
+| `gitlab=git.example.com` | GitLab on exactly this host (port 443) |
+| `github=ghe.example.com:8443` | GitHub Enterprise Server on this host and port |
+| `gitlab=*.example.com` | GitLab on any direct subdomain of `example.com` (`git.example.com`, not `a.b.example.com` and not `example.com` itself), on port 443 only |
+
+Hinata always talks to the server over HTTPS, GitLab at `/api/v4`, GitHub Enterprise
+at `/api/v3`. github.com, gitlab.com and bitbucket.org need no entry. An exact entry wins
+over a wildcard. A malformed entry, or a host listed for two providers, stops the server
+from starting, and the message names the variable. Self-managed
+Bitbucket Data Center is not supported.
 
 ```text
 POST /api/v1/projects/{id}/git/connect-token
-{ "repoUrl": "https://git.example.com/team/app.git", "token": "<personal-access-token>" }
+{ "repoUrls": ["https://git.example.com/team/app.git", "https://git.example.com/team/web"],
+  "token": "<personal-access-token>" }
 ```
 
-The token is stored AES-GCM-encrypted like an OAuth token. Webhook registration and
-linking rules are the same.
+All URLs of one call must be on the same host. On GitLab the whole group path is the
+owner (`group/subgroup/app`); a page below the repo (`/-/tree/main`) is ignored. On GitHub the URL is
+exactly owner and repo. If the host is not approved, the server refuses the
+connection and names the host in the message.
+
+The token is stored encrypted like an OAuth token. Webhooks, commit stats and merges go
+through the approved server's API; the linking rules are the same. When the operator
+takes a host off the list, Hinata stops calling it and stops accepting its webhooks from the
+next restart on.
+
+For webhooks to arrive, the Git server must be able to reach Hinata's public API base
+(see `HINATA_GIT_WEBHOOK_BASE_URL`).
 
 ## Webhooks
 
