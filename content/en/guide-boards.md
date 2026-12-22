@@ -193,7 +193,7 @@ The new sprint appears as an empty container above the backlog.
 
 ### 2. Fill it from the backlog
 
-Drag issues from the backlog into the sprint. On a phone, tick the circles on the rows. A bar appears at the bottom with the count and **Move to…**.
+Drag issues from the backlog into the sprint. On a phone, tick the circles on the rows. A bar appears at the bottom with the count and two arrows for **Move to…**.
 
 This also moves issues between planned sprints.
 

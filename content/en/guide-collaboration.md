@@ -20,18 +20,18 @@ At the bottom of any issue you find the **Attachments** drop zone and, below it,
 
 ## Write a comment
 
-Click the **Comment…** field, type, and send.
+On a computer or tablet, **Add a comment…** sits right above the comments. A click or the **M** key opens the editor, and **Save** posts the comment. On a phone the **Comment…** field is docked at the bottom.
 
-A comment supports everything a description does: headings, bold and italics, lists, task lists, quotes, tables, code blocks with a language, callouts, links and images. **Text formatting** opens the full editor with an **Editor** / **Preview** switch.
+A comment supports everything a description does: headings, bold and italics, lists, task lists, quotes, tables, code blocks with a language, callouts, links and images. Picture, mention and attachment are on the right below the editor. On a phone they are in the **+** menu next to the field, where **Text formatting** opens the full editor.
 
-![The + menu open next to the comment composer](/assets/img/shot-comment-attach-menu.png)
-*The picture entries put the image into the text, __Attachment__ adds the file to the attachment list.*
+![The open comment editor with its toolbar](/assets/img/shot-comment-composer.png)
+*The picture icon puts the image into the text, the paperclip adds the file to the attachment list.*
 
 !!! tip "⌘↵ sends"
     On a Mac, ⌘ and Return sends. Everywhere else it is **Ctrl** and Return. Plain Return gives you a new line.
 
 !!! note "Not every entry appears on every platform"
-    The camera entry only appears where a camera exists. On Linux it is hidden because webcams are not supported there. See [Download](/en/download.html) for what each platform can do.
+    The camera entry in the **+** menu only appears where a camera exists. On Linux it is hidden because webcams are not supported there. See [Download](/en/download.html) for what each platform can do.
 
 ## Mention someone
 
