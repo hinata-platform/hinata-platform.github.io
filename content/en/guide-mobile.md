@@ -35,6 +35,7 @@ screen.
 | --- | --- |
 | **Swipe in from the left edge** | Goes back like the back arrow, including stepping back through settings sections |
 | **Pull down** | Refreshes the page you are on |
+| **Swipe down across the top edge of the keyboard** | Puts the keyboard away and keeps your draft (from version 11.5.3) |
 | **Swipe a notification right** | Toggles it between read and unread |
 | **Swipe a notification left** | Deletes it |
 | **Long-press an issue row** | Enters multi-select, so you can act on several at once |
@@ -82,9 +83,9 @@ and sits on the right.
     Dragging would fight the board's sideways scroll. To move an issue, **open
     it and change its state**.
 
-    To plan a sprint, tick the **round checkboxes** on the rows and tap **Move
-    to…** in the bar at the bottom. It lists this board's sprints and
-    **Backlog**.
+    To plan a sprint, tick the **round checkboxes** on the rows and tap the two
+    arrows (**Move to…**) in the bar at the bottom. The menu lists this board's
+    sprints and **Backlog**.
 
 ![Two backlog rows selected on a phone, with the bulk bar docked above the tab pill](/assets/img/shot-mobile-board-select.png)
 *Two selected rows with the "2 selected" bar.*

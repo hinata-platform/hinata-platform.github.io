@@ -60,6 +60,7 @@ FAIR_DAY = FAIR["startsLocal"][:10]
 def init_script(theme):
     prefs = {
         "flutter.onboarding_done": True,
+        "flutter.app_terms_accepted.v1": True,
         "flutter.locale": "en",
         "flutter.theme_mode": theme,
         "flutter.server_url": API,

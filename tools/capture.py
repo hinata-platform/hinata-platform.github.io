@@ -20,7 +20,11 @@ is left out rather than shipped, with the run printing what it could not get.
 
 Prereqs:
   - a seeded demo server on :8080 (SPRING_PROFILES_ACTIVE=dev HINATA_DEMO_SEED=true)
-  - `flutter build web --release` in hinata-app  (build/web must exist)
+  - in hinata-app (build/web must exist), like the release image does:
+      flutter build web --release --no-web-resources-cdn
+      deploy/mirror-font-fallbacks.sh <flutter-sdk-root> build/web
+    Without the mirrored fonts every button label is blank and scripts such as
+    Arabic or Japanese come out as boxes.
   - venv with playwright + requests + pillow, and `playwright install chromium`
 
 Besides the per-page shots this seeds what the guide needs and the demo seeder
@@ -122,9 +126,7 @@ GATE_ROUTES = {
 }
 
 # Wheel-scroll (px) applied before the screenshot, for below-the-fold content.
-SCROLLS = {
-    "shot-notification-matrix": 900,
-}
+SCROLLS = {}
 
 # One shot needs a wider window than the rest: the timesheet is a horizontally
 # scrolling table, and at 1440 px its week ends on Saturday with the row Total
@@ -143,7 +145,7 @@ HEIGHTS = {n: 1300 for n in (
     "shot-account-password-reset", "shot-attachment-viewer",
     "shot-attachments", "shot-board-complete-sprint", "shot-board-filter",
     "shot-board-new-dialog", "shot-board-quick-create", "shot-board",
-    "shot-comment-attach-menu", "shot-comment-mention", "shot-comment-menu",
+    "shot-comment-composer", "shot-comment-mention", "shot-comment-menu",
     "shot-comment-reactions", "shot-comments", "shot-gantt-conflict",
     "shot-gantt-critical-path", "shot-gantt-links", "shot-gantt",
     "shot-issue-dates", "shot-issue-link-composer", "shot-issue-link-types",
@@ -843,17 +845,6 @@ def leave_editor(page):
     click_if(page, "Discard")
     page.keyboard.press("Escape")
     page.wait_for_timeout(600)
-
-
-def clear_composer(page):
-    """Empty the comment composer again. A half-typed mention left in it would
-    ride along into the next shot of the same issue."""
-    try:
-        page.keyboard.press("Control+a")
-        page.keyboard.press("Backspace")
-        page.wait_for_timeout(400)
-    except Exception:
-        pass
 
 
 def verify_png(path, expect):
@@ -1933,7 +1924,7 @@ def _issue_link(page, ids):
     # The relationship table's seven rows, in the app's own words, and from both
     # ends. Scrolled a little past the card so the 13-row menu opens downwards.
     restore = taller(page, 1300)
-    scroll(page, 1700)
+    scroll_into_view(page, "Add issue")
     tap(page, "Add issue", after=2500)
     tap_re(page, r"is blocked by$", after=2500)
     return lambda: (dismiss(page, "Cancel"), restore())
@@ -2241,24 +2232,48 @@ def _comment_reactions(page, ids):
 @action("shot-comment-mention")
 def _comment_mention(page, ids):
     # One menu searches issues, articles and people together as you type.
-    # Clicked at its centre rather than through the field's own locator: the
-    # composer is docked over the thread, and Playwright refuses to click an
-    # element it believes something else covers.
-    # The docked composer names its wrapper and its text area alike; the
-    # text area is the last of the two.
-    box = scroll_into_view(page, "Comment…", role="textbox", last=True)
-    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
-    page.wait_for_timeout(800)
+    # Without the semantics tree: with it on, keys sent to the comment editor
+    # stay with the resting line it replaced. M opens the editor instead of a
+    # click, and scrolls it into view.
+    page.reload(wait_until="domcontentloaded")
+    page.wait_for_timeout(SETTLE_MS + 1500)
+    ensure_connected(page, "reload")
+    page.keyboard.press("m")
+    page.wait_for_timeout(2500)
     # `ke` on purpose: it is the shortest query this seed answers with all three
     # kinds at once — three issues, the "Auth & token refresh" article and Jonas
     # Becker — and the section under the picture is about all three. The menu
     # lists issues first and people last, so a broader query buries the person
     # below the fold and the picture then argues the opposite of the text.
     write(page, "@ke", delay=120, after=1600)
-    return lambda: (page.keyboard.press("Escape"), clear_composer(page))
+    # Rebooted, like the open composer below: the draft goes with the page.
+    return lambda: reload_app(page)
 
 
-@action("shot-comment-attach-menu", "shot-mobile-composer-attach")
+def open_inline_composer(page):
+    """On a wide window the composer rests as one line above the comments and
+    opens into the editor, with its toolbar, on a click."""
+    find = lambda: page.get_by_label("Add a comment…").last
+    box = bring_into_view(page, find, what="'Add a comment…'")
+    page.mouse.click(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+    page.wait_for_timeout(1800)
+    # The toolbar opens under the pointer; a click in the text puts the cursor
+    # there, and with the pointer out of the way no tooltip covers it.
+    page.mouse.click(box["x"] + 60, box["y"] + 60)
+    page.wait_for_timeout(500)
+    page.mouse.move(20, 20)
+    page.wait_for_timeout(900)
+
+
+@action("shot-comment-composer")
+def _comment_composer(page, ids):
+    # The open editor: toolbar on top, Save and Cancel below, and picture,
+    # mention and attachment on the right.
+    open_inline_composer(page)
+    return lambda: reload_app(page)
+
+
+@action("shot-mobile-composer-attach")
 def _comment_attach(page, ids):
     # The "+" is icon-only with no accessible name at all, so it is hit by
     # geometry: the composer row is [+] · field · mic.
@@ -2547,7 +2562,10 @@ def _twofa_verify(page, ids):
     # admin and lock password login out of every later run.
     tap(page, "Enable", after=2500)
     tap(page, "Continue", after=1500)
-    write(page, "314159", delay=120, after=900)
+    # Six fields, not one: each digit moves the focus to the next box, and a
+    # digit typed before the focus has arrived is lost.
+    for digit in "314159":
+        write(page, digit, after=900)
     return lambda: dismiss(page, "Cancel")
 
 
@@ -2575,24 +2593,15 @@ def _mobile_time_log(page, ids):
 @action("shot-mobile-board-select")
 def _mobile_board_select(page, ids):
     # Cards do not drag on touch: the round checkboxes and "Move to…" are the
-    # replacement. The checkbox has no accessible name, so it is hit by
-    # geometry — 12 px padding plus half of an 18 px box from the row's left.
-    # Backlog rows are groups named after the person, then the key — and the
-    # round checkbox inside them has no node at all, so it is hit at the row's
-    # left inset (12 px padding plus half of an 18 px box).
-    rows = page.locator('[aria-label*="-"]')
-    picked = 0
-    for i in range(rows.count()):
-        box = rows.nth(i).bounding_box()
-        if not box or box["height"] > 60 or not 120 < box["y"] < 700:
-            continue
-        page.mouse.click(box["x"] + 21, box["y"] + box["height"] / 2)
-        page.wait_for_timeout(900)
-        picked += 1
-        if picked == 2:
-            break
-    if picked < 2:
-        raise RuntimeError("could not tick two backlog rows")
+    # replacement. Each box is a checkbox named after its issue.
+    boxes = page.get_by_role("checkbox", name=re.compile(r"^Select [A-Z]+-\d+"))
+    boxes.first.wait_for(timeout=15000)
+    for i in range(2):
+        boxes.nth(i).click(timeout=9000)
+        page.wait_for_timeout(1200)
+    ticked = page.locator('[role="checkbox"][aria-checked="true"]').count()
+    if ticked != 2:
+        raise RuntimeError(f"two backlog rows should be ticked, {ticked} are")
     # "Move to…" is deliberately left closed. It is a Material dropdown opened
     # on the shell's *inner* navigator, so the floating tab pill — a sibling
     # painted after it — lands on top of the menu's last row: whatever the
@@ -2650,7 +2659,7 @@ def shots(ids):
         ("shot-comment-menu", DESKTOP, issue),
         ("shot-comment-reactions", DESKTOP, issue),
         ("shot-comment-mention", DESKTOP, issue),
-        ("shot-comment-attach-menu", DESKTOP, issue),
+        ("shot-comment-composer", DESKTOP, issue),
         # boards
         ("shot-board", DESKTOP, board),
         ("shot-board-quick-create", DESKTOP, board),
@@ -2689,7 +2698,7 @@ def shots(ids):
         ("shot-admin", DESKTOP, "/admin/users"),
         # account: the plain page first, then each modal it opens
         ("shot-settings", DESKTOP, "/settings"),
-        ("shot-notification-matrix", DESKTOP, "/settings"),
+        ("shot-notification-matrix", DESKTOP, "/settings?section=notifications"),
         ("shot-account-edit-profile", DESKTOP, "/settings"),
         ("shot-account-change-email", DESKTOP, "/settings"),
         ("shot-account-password-reset", DESKTOP, "/settings"),

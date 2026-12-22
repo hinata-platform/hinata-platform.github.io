@@ -36,6 +36,7 @@ Bildschirm ist.
 | --- | --- |
 | **Vom linken Rand einwischen** | Geht zurück wie der Zurück-Pfeil, auch schrittweise durch Einstellungsbereiche |
 | **Nach unten ziehen** | Aktualisiert die aktuelle Seite |
+| **Über den oberen Rand der Tastatur nach unten wischen** | Schließt die Tastatur, der Entwurf bleibt stehen (ab Version 11.5.3) |
 | **Mitteilung nach rechts wischen** | Schaltet zwischen gelesen und ungelesen um |
 | **Mitteilung nach links wischen** | Löscht sie |
 | **Lange auf eine Vorgangszeile drücken** | Startet die Mehrfachauswahl, um mehrere auf einmal zu bearbeiten |
@@ -84,8 +85,8 @@ Ansichtswechsler zeigt nur Symbole und sitzt rechts.
     Vorgang zu verschieben, **öffnest du ihn und änderst den Status**.
 
     Für die Sprintplanung setzt du die **runden Häkchen** in den Zeilen und
-    tippst in der Leiste unten auf **Verschieben nach…**. Zur Wahl stehen die
-    Sprints des Boards und **Backlog**.
+    tippst in der Leiste unten auf die zwei Pfeile (**Verschieben nach…**). Zur
+    Wahl stehen die Sprints des Boards und **Backlog**.
 
 ![Zwei Backlog-Zeilen ausgewählt auf dem Handy, mit Sammelleiste über der Tab-Pille](/assets/img/shot-mobile-board-select.png)
 *Zwei ausgewählte Zeilen mit der Leiste „2 ausgewählt“.*

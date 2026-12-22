@@ -74,7 +74,18 @@ def content(page):
     return page if isinstance(page, list) else page.get("content", [])
 
 
+def accept_rules(token):
+    """A server with moderation holds every screen behind the house rules until
+    they are agreed to; one without it answers 404."""
+    r = requests.get(f"{API}/api/v1/me/rules", timeout=15,
+                     headers={"Authorization": f"Bearer {token}"})
+    if r.ok and r.json().get("pending"):
+        api("POST", "/api/v1/me/rules/acceptance", token, {"version": r.json()["version"]})
+
+
 SESSIONS = {u: login(u) for u in ("admin", "lena")}
+for _session in SESSIONS.values():
+    accept_rules(_session["accessToken"])
 ADMIN = SESSIONS["admin"]["accessToken"]
 LENA = SESSIONS["lena"]["accessToken"]
 USERS = {u["username"]: u["id"] for u in api("GET", "/api/v1/users?size=50", ADMIN)}
@@ -129,6 +140,7 @@ def init_script(user, theme):
     s = SESSIONS[user]
     prefs = {
         "flutter.onboarding_done": True,
+        "flutter.app_terms_accepted.v1": True,
         "flutter.locale": "en",
         "flutter.theme_mode": theme,
         "flutter.server_url": API,

@@ -20,18 +20,18 @@ Ganz unten an einem Vorgang findest du die Ablagefläche **Anhänge** und darunt
 
 ## Einen Kommentar schreiben
 
-Klick ins Feld **Kommentar…**, tippe, sende.
+Auf Rechner und Tablet steht **Kommentar hinzufügen…** direkt über den Kommentaren. Ein Klick oder die Taste **M** öffnet den Editor. Mit **Speichern** schickst du den Kommentar ab. Auf dem Handy liegt das Feld **Kommentar…** unten am Rand.
 
-Im Kommentar geht alles, was auch in einer Beschreibung geht: Überschriften, Fett und Kursiv, Listen, Aufgabenlisten, Zitate, Tabellen, Codeblöcke mit Sprache, Infoboxen, Links und Bilder. **Textformatierung** öffnet den vollen Editor mit dem Umschalter **Editor** / **Vorschau**.
+Im Kommentar geht alles, was auch in einer Beschreibung geht: Überschriften, Fett und Kursiv, Listen, Aufgabenlisten, Zitate, Tabellen, Codeblöcke mit Sprache, Infoboxen, Links und Bilder. Bild, Erwähnung und Anhang findest du rechts unter dem Editor. Auf dem Handy steckt das alles im **+**-Menü neben dem Feld, **Textformatierung** öffnet dort den vollen Editor.
 
-![Das +-Menü neben dem Kommentar-Composer](/assets/img/shot-comment-attach-menu.png)
-*Die Bild-Einträge setzen das Bild in den Text, __Anhang__ legt die Datei in die Anhangliste.*
+![Der geöffnete Kommentar-Editor mit Werkzeugleiste](/assets/img/shot-comment-composer.png)
+*Das Bild-Symbol setzt das Bild in den Text, die Büroklammer legt die Datei in die Anhangliste.*
 
 !!! tip "⌘↵ sendet"
     Auf dem Mac sendet ⌘ und Return, sonst **Strg** und Return. Ein einfaches Return macht einen Zeilenumbruch.
 
 !!! note "Nicht jeder Eintrag erscheint auf jeder Plattform"
-    Den Kamera-Eintrag gibt es nur, wo es eine Kamera gibt. Unter Linux fehlt er, weil Webcams dort nicht unterstützt werden. Was welche Plattform kann, steht unter [Download](/de/download.html).
+    Den Kamera-Eintrag im **+**-Menü gibt es nur, wo es eine Kamera gibt. Unter Linux fehlt er, weil Webcams dort nicht unterstützt werden. Was welche Plattform kann, steht unter [Download](/de/download.html).
 
 ## Jemanden erwähnen
 

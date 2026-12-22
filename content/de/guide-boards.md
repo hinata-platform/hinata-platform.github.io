@@ -194,7 +194,7 @@ Der neue Sprint erscheint als leerer Container über dem Backlog.
 
 ### 2. Ihn aus dem Backlog füllen
 
-Zieh Vorgänge aus dem Backlog in den Sprint. Auf dem Handy hakst du die Kreise der Zeilen an. Unten erscheint dann eine Leiste mit der Anzahl und **Verschieben nach…**.
+Zieh Vorgänge aus dem Backlog in den Sprint. Auf dem Handy hakst du die Kreise der Zeilen an. Unten erscheint dann eine Leiste mit der Anzahl und zwei Pfeilen für **Verschieben nach…**.
 
 So verschiebst du Vorgänge auch zwischen geplanten Sprints.
 
